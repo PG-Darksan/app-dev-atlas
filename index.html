@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>アプリ開発技術アトラス — スマホ・業務用・ゲームアプリ開発の全技術体系</title>
+  <meta
+    name="description"
+    content="スマホアプリ（SwiftUI・Jetpack Compose・Flutter・React Native）、業務用アプリ（TypeScript・Spring Boot・.NET・Go・ACID・DDD・SSO）、ゲームアプリ（Unity・UE5・Godot・物理・シェーダー・ネットコード）、クラウド・SRE・AI統合まで、現代アプリ開発の全技術を動く実験室・比較表・設計図・クイズ・用語辞書で徹底解説する技術アトラス。"
+  />
+  <meta property="og:title" content="アプリ開発技術アトラス — スマホ・業務用・ゲームアプリ開発の全技術体系" />
+  <meta
+    property="og:description"
+    content="スマホ・業務用・ゲームの3大アプリ領域と共通基盤技術を、4つの動くシミュレーター・比較マトリクス・6つの実戦設計図・20問クイズ・66語辞書で体系的に学べる技術リファレンス。"
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
+  <!-- ======================================================================
+       STICKY HEADER
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="アプリ開発技術アトラス トップへ">
+        <img class="brand-mark" src="./favicon.svg" width="32" height="32" alt="" />
+        <span>
+          <span class="brand-title">アプリ開発技術アトラス</span>
+          <span class="brand-sub">App Development Engineering Atlas</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="章ナビゲーション">
+        <a class="nav-link" href="#overview">全体像</a>
+        <a class="nav-link" href="#mobile-dev">スマホ</a>
+        <a class="nav-link" href="#business-dev">業務用</a>
+        <a class="nav-link" href="#game-dev">ゲーム</a>
+        <a class="nav-link" href="#cross-cutting">基盤・AI</a>
+        <a class="nav-link" href="#catalog">比較・設計図</a>
+        <a class="nav-link" href="#quiz-glossary">クイズ・辞書</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="header-counter" href="#visitor-counter" title="来客数カウンターへ移動">
+          <span class="header-counter-label">来客数</span>
+          <span class="header-counter-value" id="header-visitor-count">---</span>
+        </a>
+        <button type="button" class="icon-btn" id="search-open-btn" aria-label="サイト内検索を開く">
+          <span>検索</span>
+          <span class="kbd-hint">⌘K</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="カラーテーマ切替">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+          <span id="theme-label">ダーク</span>
+        </button>
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="メニューを開閉"
+        >
+          メニュー
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="container mobile-drawer-grid">
+        <a class="nav-link" href="#overview">01. 全体像・選定ツール</a>
+        <a class="nav-link" href="#mobile-dev">02. スマホアプリ開発</a>
+        <a class="nav-link" href="#business-dev">03. 業務用アプリ開発</a>
+        <a class="nav-link" href="#game-dev">04. ゲームアプリ開発</a>
+        <a class="nav-link" href="#cross-cutting">05. クラウド・SRE・AI</a>
+        <a class="nav-link" href="#catalog">06. 比較表・実戦設計図</a>
+        <a class="nav-link" href="#quiz-glossary">07. クイズ・用語辞書</a>
+        <a class="nav-link" href="#visitor-counter">来客数カウンター</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-kicker">ENGINEERING ENCYCLOPEDIA · MOBILE · ENTERPRISE · GAME</p>
+          <h1 class="hero-title">スマホ・業務用・ゲームアプリ開発の「全技術」を体系的に解剖する。</h1>
+          <p class="hero-lead">
+            iOS/AndroidネイティブやFlutterから、ACID整合性・DDD・SSOが命の基幹業務システム、
+            60/120fps物理・シェーダー・マルチプレイネットコードが支えるゲームエンジン、
+            さらにはクラウド・SRE・AI統合まで。現代アプリ開発の全体像と仕組みを、動くシミュレーターと実戦設計図で徹底解説します。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#overview">技術選定ツールを試す</a>
+            <a class="btn btn-secondary" href="#catalog">全技術比較マトリクスへ</a>
+          </div>
+
+          <div class="hero-metrics" aria-label="サイト収録規模">
+            <div class="hero-metric">
+              <span class="hero-metric-num">3 + 1</span>
+              <span class="hero-metric-label">専門領域＋横断基盤</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-num">4 Labs</span>
+              <span class="hero-metric-label">動く技術シミュレーター</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-num">66 語</span>
+              <span class="hero-metric-label">検索可能エンジニア辞書</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-num">20 問</span>
+              <span class="hero-metric-label">解説付き実践クイズ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Interactive 3-Pillar Stack Explorer -->
+        <div class="hero-explorer" aria-label="インタラクティブ技術レイヤー探索パネル">
+          <div class="hero-explorer-head">
+            <h2 class="hero-explorer-title">INTERACTIVE STACK EXPLORER</h2>
+            <div class="segmented-control" role="tablist" aria-label="アプリ領域切替">
+              <button type="button" class="seg-btn is-active" data-hero-domain="mobile" role="tab">スマホ</button>
+              <button type="button" class="seg-btn" data-hero-domain="business" role="tab">業務用</button>
+              <button type="button" class="seg-btn" data-hero-domain="game" role="tab">ゲーム</button>
+            </div>
+          </div>
+
+          <div class="stack-layers" id="hero-stack-layers"></div>
+          <div class="hero-explorer-detail" id="hero-stack-detail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 01: OVERVIEW & INTERACTIVE TECH STACK ADVISOR
+         ==================================================================== -->
+    <section class="chapter" id="overview">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 01 · ARCHITECTURE OVERVIEW</p>
+          <h2 class="chapter-title">3大アプリ領域の本質的な違いと、失敗しない技術選定フレームワーク</h2>
+          <p class="chapter-lead">
+            同じ「アプリ開発」でも、スマホ・業務用・ゲームでは優先すべき品質特性とボトルネックが根本から異なります。
+            まず3領域の工学的制約を俯瞰し、自分のプロジェクトに最適な技術スタックを診断してみましょう。
+          </p>
+        </header>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <span class="domain-tag mobile">01 · SMARTPHONE APP</span>
+                <h3 class="card-title" style="margin-top:8px;">スマホアプリ開発</h3>
+              </div>
+            </div>
+            <p>
+              バッテリー・メモリ・不安定なモバイル回線という厳しい端末制約の中で、
+              指先に吸い付く60/120fpsのタッチ体験、オフライン耐性、カメラ/GPS/生体認証のOS統合、ストア審査運用を両立させる領域です。
+            </p>
+            <div class="pillar-stat-row">
+              <div class="pillar-stat">
+                <span class="pillar-stat-k">最重要指標</span>
+                <span class="pillar-stat-v">120Hz / Crash-Free</span>
+              </div>
+              <div class="pillar-stat">
+                <span class="pillar-stat-k">最大の壁</span>
+                <span class="pillar-stat-v">端末断片化・ストア審査</span>
+              </div>
+            </div>
+            <div class="pill-row">
+              <span class="tech-pill">SwiftUI</span>
+              <span class="tech-pill">Jetpack Compose</span>
+              <span class="tech-pill">Flutter</span>
+              <span class="tech-pill">React Native</span>
+              <span class="tech-pill">KMP</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <span class="domain-tag business">02 · ENTERPRISE / BUSINESS APP</span>
+                <h3 class="card-title" style="margin-top:8px;">業務用アプリ開発</h3>
+              </div>
+            </div>
+            <p>
+              受発注・会計・在庫・人事・顧客管理など企業の血液を担う領域。派手な演出よりも
+              1円の誤差も許さないACIDデータ整合性、複雑な業務ルールの正確な実装、厳格な認可（SSO/RBAC/監査）、10年続く保守性が最優先されます。
+            </p>
+            <div class="pillar-stat-row">
+              <div class="pillar-stat">
+                <span class="pillar-stat-k">最重要指標</span>
+                <span class="pillar-stat-v">ACID整合性・SLO 99.95%</span>
+              </div>
+              <div class="pillar-stat">
+                <span class="pillar-stat-k">最大の壁</span>
+                <span class="pillar-stat-v">仕様複雑化・権限・レガシー</span>
+              </div>
+            </div>
+            <div class="pill-row">
+              <span class="tech-pill">TypeScript / Next.js</span>
+              <span class="tech-pill">Spring Boot</span>
+              <span class="tech-pill">.NET / WPF</span>
+              <span class="tech-pill">PostgreSQL</span>
+              <span class="tech-pill">OIDC / SAML</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <span class="domain-tag game">03 · GAME APP</span>
+                <h3 class="card-title" style="margin-top:8px;">ゲームアプリ開発</h3>
+              </div>
+            </div>
+            <p>
+              毎秒60〜120回のリアルタイム物理シミュレーション、GPUシェーダー描画、メモリ＆GCスパイク制御、
+              敵AIの経路探索、低遅延UDPマルチプレイとチート対策まで、コンピュータサイエンスの総力戦となる領域です。
+            </p>
+            <div class="pillar-stat-row">
+              <div class="pillar-stat">
+                <span class="pillar-stat-k">最重要指標</span>
+                <span class="pillar-stat-v">定常FPS・RTT遅延</span>
+              </div>
+              <div class="pillar-stat">
+                <span class="pillar-stat-k">最大の壁</span>
+                <span class="pillar-stat-v">描画/GC負荷・同期・チート</span>
+              </div>
+            </div>
+            <div class="pill-row">
+              <span class="tech-pill">Unity / DOTS</span>
+              <span class="tech-pill">Unreal Engine 5</span>
+              <span class="tech-pill">Godot 4</span>
+              <span class="tech-pill">HLSL / WebGPU</span>
+              <span class="tech-pill">GGPO / UDP</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Lab 1: Tech Stack Advisor -->
+        <div class="lab-panel" id="lab-advisor">
+          <div class="lab-header">
+            <div>
+              <p class="lab-eyebrow">INTERACTIVE TOOL 01 · ARCHITECTURE ADVISOR</p>
+              <h3 class="lab-title">インタラクティブ技術スタック診断＆トレードオフ・レーダー</h3>
+            </div>
+            <span class="tech-pill">リアルタイム診断</span>
+          </div>
+
+          <div class="lab-body">
+            <div class="lab-controls">
+              <div class="control-group">
+                <label class="control-label" for="adv-domain">1. 開発するアプリの領域</label>
+                <select class="control-select" id="adv-domain">
+                  <option value="mobile">スマホアプリ（iOS / Android）</option>
+                  <option value="business">業務用アプリ（SaaS / 基幹 / デスクトップ）</option>
+                  <option value="game">ゲームアプリ（2D / 3D / オンライン）</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="adv-platform">2. ターゲットプラットフォーム</label>
+                <select class="control-select" id="adv-platform">
+                  <option value="cross">マルチプラットフォーム（iOS / Android / Web横断）</option>
+                  <option value="ios_only">iOS専業・Appleエコシステム特化</option>
+                  <option value="desktop_win">Windows / macOS デスクトップ端末中心</option>
+                  <option value="web_instant">ブラウザ即起動（DL・インストール不要）</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="adv-team">3. 開発チーム体制・経験</label>
+                <select class="control-select" id="adv-team">
+                  <option value="small">個人〜少人数（1〜5名・スピード重視）</option>
+                  <option value="web_heavy">Webフロント（TypeScript/React）人材中心</option>
+                  <option value="large">中〜大規模（10名以上・長期運用体制）</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="adv-perf">4. 描画・処理性能の要求レベル</label>
+                <select class="control-select" id="adv-perf">
+                  <option value="standard">標準（業務UI・SNS・カジュアルゲーム）</option>
+                  <option value="extreme">極限（AAA 3D・120fps・大量同時データ処理）</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="adv-strict">5. 非機能要件（監査・オフライン・対戦同期）</label>
+                <select class="control-select" id="adv-strict">
+                  <option value="balanced">バランス重視（標準クラウド構成）</option>
+                  <option value="high">極めて厳格（金融監査・リアルタイム対戦・高可用性）</option>
+                  <option value="offline">オフライン動作・端末ローカル完結を重視</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lab-stage">
+              <div class="advisor-result-grid">
+                <div class="advisor-stack-list" id="adv-stack-output"></div>
+                <div class="canvas-frame">
+                  <canvas id="advisor-radar-canvas" width="320" height="270" aria-label="選定技術スタックの5軸評価レーダーチャート"></canvas>
+                </div>
+              </div>
+              <div class="lab-insight" id="adv-rationale"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 02: SMARTPHONE APP DEVELOPMENT
+         ==================================================================== -->
+    <section class="chapter alt-band" id="mobile-dev">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 02 · <span class="domain-tag mobile">SMARTPHONE APPS</span></p>
+          <h2 class="chapter-title">スマホアプリ開発技術：iOS・Androidネイティブからクロスプラットフォーム、端末固有最適化まで</h2>
+          <p class="chapter-lead">
+            現代のモバイル開発は「宣言的UI（Declarative UI）」「非同期並行処理」「ローカルDBをSSOTとするOffline-First」の3原則へ収束しています。
+            ネイティブとクロスプラットフォームの内部構造の違いを押さえることで、要件に最適なアーキテクチャを選べます。
+          </p>
+        </header>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">iOS ネイティブ開発スタック</h3>
+                <p class="card-subtitle">Swift 6 · SwiftUI · UIKit · Metal · StoreKit 2</p>
+              </div>
+              <span class="domain-tag mobile">Apple</span>
+            </div>
+            <p>
+              Appleシリコンと深く統合された最高効率の実行環境。Swift 6ではコンパイル時の厳格な並行処理チェック（Actors / Sendable）により、データ競合クラッシュを未然に防ぎます。
+            </p>
+            <ul class="spec-list">
+              <li><strong>UI層</strong>：SwiftUI（宣言的UI・値型View）が標準。複雑なカスタム描画や既存資産ではUIKitと相互運用。</li>
+              <li><strong>永続化・セキュリティ</strong>：SwiftData / CoreData / GRDB(SQLite)、認証情報はハードウェア保護のKeychainへ保管。</li>
+              <li><strong>OS拡張機能</strong>：WidgetKit、Live Activities（Dynamic Island）、App Intents（Siri/ショートカット）、Metal GPU演算、Core ML、ARKit。</li>
+              <li><strong>課金・配信</strong>：StoreKit 2（JWS署名検証）、TestFlightベータ配信、App Store審査ガイドライン準拠。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Android ネイティブ開発スタック</h3>
+                <p class="card-subtitle">Kotlin · Jetpack Compose · Coroutines · Room · Hilt</p>
+              </div>
+              <span class="domain-tag mobile">Google</span>
+            </div>
+            <p>
+              幅広い価格帯・画面サイズ・折りたたみ端末・業務ハンディ機まで動作させる柔軟性が特徴。Kotlin CoroutinesとFlowを核にしたリアクティブ設計が公式推奨（Now in Android準拠）です。
+            </p>
+            <ul class="spec-list">
+              <li><strong>UI層</strong>：Jetpack Compose（スマートRecomposition）＋ Material 3。XML Viewシステムからの段階移行も容易。</li>
+              <li><strong>状態・DI・DB</strong>：ViewModel + StateFlow、Hilt（依存注入）、Room（コンパイル時SQL検証付きSQLite）、DataStore。</li>
+              <li><strong>バックグラウンド＆ハードウェア</strong>：WorkManager（省電力Doze対応）、CameraX、NFC/BLE、NDK（C/C++ネイティブ高速化）。</li>
+              <li><strong>品質基準</strong>：Android Vitalsによるクラッシュ率・ANR（5秒応答停止）率・コールド起動時間の継続監視。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">クロスプラットフォーム開発（Flutter / RN / KMP）</h3>
+                <p class="card-subtitle">単一コードベースでiOS・Android同時展開する3大アプローチ</p>
+              </div>
+              <span class="domain-tag mobile">Cross-Platform</span>
+            </div>
+            <p>
+              単なる「工数削減」ではなく、仕様統一と同時リリース速度を武器にする戦略的選択です。描画とネイティブ連携の方式によって明確な特性差があります。
+            </p>
+            <ul class="spec-list">
+              <li><strong>Flutter (Dart + Impeller)</strong>：独自エンジンがGPUへ直接描画。OSバージョン差に影響されずピクセル単位で同一UI＆高FPSを実現。</li>
+              <li><strong>React Native (New Architecture + Expo)</strong>：JSI/Fabric/TurboModulesで旧JSONブリッジを廃止。TypeScript/ReactチームがWebと資産共有でき、EAS Updateで即時パッチ配信も可能。</li>
+              <li><strong>Kotlin Multiplatform (KMP / Compose MP)</strong>：通信・DB・業務ロジックのみKotlinで共有し、UIは各OS純正ネイティブで組むハイブリッド構成が大規模開発で急拡大中。</li>
+              <li><strong>.NET MAUI / Capacitor / PWA</strong>：既存C#資産やWebアプリを最小工数でモバイル化する用途で活躍。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">モバイル固有の設計・認証・配信パイプライン</h3>
+                <p class="card-subtitle">Offline-First · Push通知 · Deep Link · Fastlane CI/CD</p>
+              </div>
+              <span class="domain-tag mobile">Architecture &amp; Ops</span>
+            </div>
+            <p>
+              スマホアプリ特有の障害（圏外・プロセスキル・バックグラウンド復帰・OSアップデート・証明書期限切れ）を吸収する実務必須技術です。
+            </p>
+            <ul class="spec-list">
+              <li><strong>アーキテクチャ</strong>：MVVM / MVI / TCA（The Composable Architecture）＋ Clean Architectureで単方向データフローを構築。</li>
+              <li><strong>通知・導線</strong>：APNs（iOS）/ FCM（Android）によるサイレント＆リッチ通知、Universal Links / App LinksでWebから特定画面へ安全遷移。</li>
+              <li><strong>生体認証＆暗号化</strong>：Passkeys、Face ID / BiometricPrompt、SSL Pinning、難読化（R8/ProGuard）で解析・改ざんを防御。</li>
+              <li><strong>リリース自動化</strong>：Fastlane・Codemagic・GitHub Actionsで署名管理（match）・E2E（Maestro/XCTest/Espresso）・段階ロールアウトを完全自動化。</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Mobile Code Comparison Workbench -->
+        <div class="code-workbench" aria-label="モバイル主要4フレームワーク実装比較">
+          <div class="code-tabs">
+            <div class="tab-group" role="tablist">
+              <button type="button" class="tab-btn is-active" data-code-tab="swiftui" role="tab">SwiftUI (iOS)</button>
+              <button type="button" class="tab-btn" data-code-tab="compose" role="tab">Jetpack Compose (Android)</button>
+              <button type="button" class="tab-btn" data-code-tab="flutter" role="tab">Flutter (Dart)</button>
+              <button type="button" class="tab-btn" data-code-tab="reactnative" role="tab">React Native (TS)</button>
+            </div>
+            <span class="mono" style="font-size:0.76rem; color:var(--ink-muted);" id="mobile-code-file">TaskListView.swift</span>
+          </div>
+          <div class="code-panel">
+            <pre class="code-block"><code id="mobile-code-pre"></code></pre>
+            <div class="code-notes" id="mobile-code-notes"></div>
+          </div>
+        </div>
+
+        <!-- Interactive Lab 2: Mobile Pipeline & Frame Budget Simulator -->
+        <div class="lab-panel" id="lab-mobile">
+          <div class="lab-header">
+            <div>
+              <p class="lab-eyebrow">INTERACTIVE LAB 02 · MOBILE RENDERING PIPELINE</p>
+              <h3 class="lab-title">実験室①：モバイル描画スレッド ＆ フレーム予算（60Hz / 120Hz）シミュレーター</h3>
+            </div>
+            <span class="domain-tag mobile">LIVE CANVAS</span>
+          </div>
+
+          <div class="lab-body">
+            <div class="lab-controls">
+              <div class="control-group">
+                <span class="control-label">描画方式・フレームワーク</span>
+                <div class="chip-group" id="mob-fw-group">
+                  <button type="button" class="chip-btn is-active" data-val="native">Native</button>
+                  <button type="button" class="chip-btn" data-val="flutter">Flutter (Impeller)</button>
+                  <button type="button" class="chip-btn" data-val="rn">React Native (JSI)</button>
+                  <button type="button" class="chip-btn" data-val="webview">WebView / PWA</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <span class="control-label">ディスプレイ・リフレッシュレート</span>
+                <div class="chip-group" id="mob-hz-group">
+                  <button type="button" class="chip-btn is-active" data-val="60">60Hz (予算 16.6ms)</button>
+                  <button type="button" class="chip-btn" data-val="120">120Hz ProMotion (予算 8.3ms)</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="mob-workload">画面ワークロード負荷</label>
+                <select class="control-select" id="mob-workload">
+                  <option value="scroll">高速リストスクロール（画像＋テキスト）</option>
+                  <option value="anim">複雑なベクター＆トランジション演出</option>
+                  <option value="json">大量JSONパース＋状態再描画</option>
+                  <option value="heavy">マップ重ね描画＋リアルタイムフィルタ</option>
+                </select>
+              </div>
+
+              <button type="button" class="btn btn-secondary btn-sm" id="mob-spike-btn">
+                メインスレッド同期処理スパイクを注入する
+              </button>
+            </div>
+
+            <div class="lab-stage">
+              <div class="canvas-frame">
+                <canvas id="mobile-pipeline-canvas" width="680" height="260" aria-label="モバイル描画スレッドとフレーム時間のリアルタイム波形"></canvas>
+              </div>
+              <div class="readout-grid">
+                <div class="readout-box">
+                  <span class="readout-label">実効フレームレート</span>
+                  <span class="readout-value" id="mob-fps-out">60 fps</span>
+                </div>
+                <div class="readout-box">
+                  <span class="readout-label">現在フレーム / 予算</span>
+                  <span class="readout-value" id="mob-frame-out">3.4 / 16.6 ms</span>
+                </div>
+                <div class="readout-box">
+                  <span class="readout-label">コマ落ち (Jank)</span>
+                  <span class="readout-value" id="mob-jank-out">0 回</span>
+                </div>
+                <div class="readout-box">
+                  <span class="readout-label">目安メモリ消費</span>
+                  <span class="readout-value" id="mob-mem-out">58 MB</span>
+                </div>
+              </div>
+              <div class="lab-insight" id="mob-insight"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 03: BUSINESS / ENTERPRISE APP DEVELOPMENT
+         ==================================================================== -->
+    <section class="chapter" id="business-dev">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 03 · <span class="domain-tag business">BUSINESS &amp; ENTERPRISE APPS</span></p>
+          <h2 class="chapter-title">業務用アプリ開発技術：Web業務UI・デスクトップ・API設計・ACID排他制御・エンタープライズ認可</h2>
+          <p class="chapter-lead">
+            企業の受発注・会計・在庫・CRM・ワークフローを支える業務用アプリでは、正確無比なデータ整合性、高密度な業務UIの操作効率、
+            部門・役職に応じた細粒度なアクセス制御、そして法改正や組織再編に耐え続けるクリーンな設計が生命線になります。
+          </p>
+        </header>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">業務フロントエンド ＆ デスクトップUI技術</h3>
+                <p class="card-subtitle">TypeScript · React / Vue / Angular · WPF / Tauri · ローコード</p>
+              </div>
+              <span class="domain-tag business">Client UI</span>
+            </div>
+            <p>
+              業務ユーザーは1日8時間その画面を操作します。入力ミスを防ぐ厳格な型バリデーション、数万行の明細グリッド高速描画、キーボードショートカット対応が生産性を決めます。
+            </p>
+            <ul class="spec-list">
+              <li><strong>Web業務アプリ</strong>：TypeScript + React/Next.js、Vue/Nuxt、Angular、Blazor。TanStack Query/Table・React Hook Form・Zodでフォームとサーバー状態を型安全に同期。</li>
+              <li><strong>デスクトップ業務アプリ</strong>：Windows基幹や周辺機器（スキャナ/レシート印字/ICカード）連携はC#/.NET（WPF / WinUI 3）、軽量マルチOSならTauri（Rust + Web UI）やElectron、組み込み系はQt/C++。</li>
+              <li><strong>ローコード／ノーコード連携</strong>：kintone、Microsoft Power Platform、OutSystems、AppSheetで申請・台帳系を数日で立ち上げ、コア基幹のみAPI/Webhookでカスタム開発と繋ぐハイブリッド構成が主流。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">バックエンド言語・APIプロトコル・非同期処理</h3>
+                <p class="card-subtitle">Spring Boot · ASP.NET Core · Go · FastAPI · NestJS</p>
+              </div>
+              <span class="domain-tag business">Backend &amp; API</span>
+            </div>
+            <p>
+              業務ルール（ドメインロジック）の砦となるサーバー層。スキーマ駆動によるフロント/バック間の契約保証と、リトライ耐性（冪等性）がトラブルを激減させます。
+            </p>
+            <ul class="spec-list">
+              <li><strong>主要サーバー基盤</strong>：金融・大企業基幹のJava (Spring Boot) と C# (ASP.NET Core)、高並列APIのGo、AI/データ直結のPython (FastAPI/Django)、TS統一のNestJS / Hono。</li>
+              <li><strong>API設計スタイル</strong>：OpenAPI (Swagger) によるRESTスキーマ駆動、マイクロサービス間高速通信のgRPC (Protocol Buffers)、柔軟な画面取得のGraphQL、進捗通知のSSE / WebSocket。</li>
+              <li><strong>バッチ＆帳票処理</strong>：月次締め・給与計算・ETL分散バッチ（Spring Batch / Temporal / Cloud Run Jobs）、請求書PDF生成（Playwright / Typst / JasperReports）・Excel入出力。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">データ整合性・トランザクション・パフォーマンス設計</h3>
+                <p class="card-subtitle">PostgreSQL · Oracle · SQL Server · ACID · Lock · Redis · Kafka</p>
+              </div>
+              <span class="domain-tag business">Data Integrity</span>
+            </div>
+            <p>
+              業務システムの重大インシデントの大半は「同時更新の競合」と「データ増大によるSQL劣化」から生まれます。DB内部の挙動を理解した設計が不可欠です。
+            </p>
+            <ul class="spec-list">
+              <li><strong>ACIDと分離レベル</strong>：Read Committed / Repeatable Read / Serializableの特性を把握し、金額・在庫は必ず単一トランザクションと冪等キーで更新。</li>
+              <li><strong>排他制御の使い分け</strong>：Webの画面編集は <code>version</code> 列の<strong>楽観ロック</strong>、一瞬の在庫争奪は <code>SELECT FOR UPDATE</code> の<strong>悲観ロック</strong>、超バーストは<strong>FIFOキュー直列化</strong>。</li>
+              <li><strong>高速化と分散整合</strong>：B-Tree/複合インデックスと <code>EXPLAIN ANALYZE</code>、N+1クエリ排除、Redisキャッシュ（Cache-Aside）、Read Replica、DB更新とイベント発行を一致させる<strong>Transactional Outbox</strong>。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">エンタープライズ設計・認証認可・コンプライアンス</h3>
+                <p class="card-subtitle">DDD · モジュラーモノリス · OIDC / SAML · RBAC · RLS · 監査ログ</p>
+              </div>
+              <span class="domain-tag business">Architecture &amp; Gov</span>
+            </div>
+            <p>
+              複雑な社内規定と法規制（電子帳簿保存法・個人情報保護・SOC2・ISO27001）に耐え、人員交代があっても破綻しない構造を作ります。
+            </p>
+            <ul class="spec-list">
+              <li><strong>ドメイン＆構造設計</strong>：DDD（境界づけられたコンテキスト・集約）とクリーンアーキテクチャ。初期から無闇にマイクロサービス化せず<strong>モジュラーモノリス</strong>から始めるのが定石。</li>
+              <li><strong>企業認証 (SSO) と認可</strong>：Microsoft Entra ID / Okta連携のOIDC / SAML 2.0、OAuth 2.1 + PKCE、役職ベースRBAC・属性ベースABAC、マルチテナント向けDB行レベル制御（RLS）。</li>
+              <li><strong>監査と防御</strong>：改ざん不能な監査ログ（誰が・いつ・何を変更したか）、論理削除と履歴テーブル、OWASP Top 10対策（CSRF/XSS/SQLi/IDOR防御）、KMSによる保存時・通信時暗号化。</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Interactive Lab 3: Enterprise Concurrency & Caching Simulator -->
+        <div class="lab-panel" id="lab-business">
+          <div class="lab-header">
+            <div>
+              <p class="lab-eyebrow">INTERACTIVE LAB 03 · ENTERPRISE DATA &amp; SCALING</p>
+              <h3 class="lab-title">実験室②：同時注文トランザクション排他制御 ＆ キャッシュ／DB負荷計算機</h3>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="業務実験室モード切替">
+              <button type="button" class="seg-btn is-active" data-biz-tab="tx" role="tab">排他制御デモ</button>
+              <button type="button" class="seg-btn" data-biz-tab="cache" role="tab">キャッシュ＆QPS設計</button>
+            </div>
+          </div>
+
+          <!-- Pane A: Concurrency Simulator -->
+          <div id="biz-pane-tx">
+            <div class="lab-body">
+              <div class="lab-controls">
+                <p style="margin:0; font-size:0.86rem; color:var(--ink-secondary);">
+                  <strong>シナリオ：</strong>残り在庫 <code>5個</code> の人気商品へ、8件の注文トランザクション（TX-01〜08）が同時に到達した際のデータベース挙動を比較します。
+                </p>
+                <div class="control-group">
+                  <label class="control-label" for="tx-strategy">排他制御方式を選択</label>
+                  <select class="control-select" id="tx-strategy">
+                    <option value="none">無制御（素朴な READ → UPDATE / 競合発生）</option>
+                    <option value="pessimistic">悲観ロック（SELECT ... FOR UPDATE 行ロック）</option>
+                    <option value="optimistic">楽観ロック（version列 CASチェック＋再試行）</option>
+                    <option value="queue">非同期キュー（FIFO Queue / ワーカー直列引当）</option>
+                  </select>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="tx-run-btn">
+                  同時8リクエストを再実行する
+                </button>
+              </div>
+
+              <div class="lab-stage">
+                <div class="tx-lanes" id="tx-lanes"></div>
+                <div class="readout-grid">
+                  <div class="readout-box">
+                    <span class="readout-label">最終DB在庫 / 初期</span>
+                    <span class="readout-value" id="tx-stock-out">0 / 5</span>
+                  </div>
+                  <div class="readout-box">
+                    <span class="readout-label">確定注文数</span>
+                    <span class="readout-value" id="tx-ok-out">5 件</span>
+                  </div>
+                  <div class="readout-box">
+                    <span class="readout-label">データ整合性判定</span>
+                    <span class="readout-value" id="tx-integrity-out">整合性 OK</span>
+                  </div>
+                  <div class="readout-box">
+                    <span class="readout-label">全件完了時間</span>
+                    <span class="readout-value" id="tx-elapsed-out">112 ms</span>
+                  </div>
+                </div>
+                <div class="lab-insight" id="tx-insight"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pane B: Caching & Latency Calculator -->
+          <div id="biz-pane-cache" hidden>
+            <div class="lab-body">
+              <div class="lab-controls">
+                <div class="control-group">
+                  <label class="control-label" for="cache-qps">
+                    <span>総リクエスト量 (QPS)</span>
+                    <span class="control-value" id="cache-qps-val">4,500 req/s</span>
+                  </label>
+                  <input type="range" class="control-range" id="cache-qps" min="500" max="12000" step="250" value="4500" />
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label" for="cache-hit">
+                    <span>Redis キャッシュヒット率</span>
+                    <span class="control-value" id="cache-hit-val">75%</span>
+                  </label>
+                  <input type="range" class="control-range" id="cache-hit" min="0" max="95" step="5" value="75" />
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label" for="cache-replicas">
+                    <span>DB Read Replica 台数</span>
+                    <span class="control-value" id="cache-replicas-val">2 台</span>
+                  </label>
+                  <input type="range" class="control-range" id="cache-replicas" min="0" max="4" step="1" value="2" />
+                </div>
+
+                <div class="control-group">
+                  <label class="control-label" for="cache-write">
+                    <span>書き込み（更新系）比率</span>
+                    <span class="control-value" id="cache-write-val">20%</span>
+                  </label>
+                  <input type="range" class="control-range" id="cache-write" min="5" max="60" step="5" value="20" />
+                </div>
+              </div>
+
+              <div class="lab-stage">
+                <div class="canvas-frame">
+                  <canvas id="biz-cache-canvas" width="660" height="225" aria-label="キャッシュとDBレプリカのリクエスト分散図"></canvas>
+                </div>
+                <div class="readout-grid cols-3">
+                  <div class="readout-box">
+                    <span class="readout-label">推定 p95 レイテンシ</span>
+                    <span class="readout-value" id="cache-p95-out">32 ms</span>
+                  </div>
+                  <div class="readout-box">
+                    <span class="readout-label">Primary DB 到達QPS</span>
+                    <span class="readout-value" id="cache-dbqps-out">1,035 qps</span>
+                  </div>
+                  <div class="readout-box">
+                    <span class="readout-label">Primary DB 負荷率</span>
+                    <span class="readout-value" id="cache-load-out">43%</span>
+                  </div>
+                </div>
+                <div class="lab-insight" id="cache-insight"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 1: HisatorNotebook PR Ad (Tailored for Developers)
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー広告：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-card">
+          <div class="sponsor-logo-col">
+            <img
+              class="sponsor-logo"
+              src="./assets/hisator-logo.png"
+              width="72"
+              height="72"
+              alt="HisatorNotebook アプリアイコン"
+              decoding="async"
+            />
+            <span class="sponsor-pr-badge">PR · 広告</span>
+          </div>
+          <div>
+            <p class="sponsor-eyebrow">ALL-IN-ONE AI WORKSPACE · Windows / Android</p>
+            <h2 class="sponsor-title">アプリ設計図・API仕様書PDF・技術動画学習・3大AI＆AI CLIを、1つのワークスペースに。</h2>
+            <p class="sponsor-desc">
+              <strong>HisatorNotebook</strong> は、思考の速度で構造化できる階層マインドマップ、PDF/Office/Markdown直接編集、
+              広告なしの集中動画プレイヤー、さらに <strong>ChatGPT / Gemini / Claude ＆ Claude Code / Codex / Antigravity CLI</strong> の統合ランチャーと
+              IT系を含む<strong>317資格試験対策</strong>まで備えたオールインワン開発・学習ノートアプリです。2×2の4画面分割で、設計マップと仕様書・AI・性能比較を並べて作業できます。
+            </p>
+            <ul class="sponsor-features">
+              <li>階層マインドマップ ＆ 4画面分割</li>
+              <li>PDF直接書き込み ＆ Markdown仕様書</li>
+              <li>3大AI ＆ 3大AI CLIワンクリック起動</li>
+              <li>広告なし集中動画プレイヤー</li>
+              <li>IT系含む317資格試験対策・性能比較</li>
+            </ul>
+          </div>
+          <div class="sponsor-cta">
+            <a
+              class="btn btn-primary"
+              id="ad-mid-cta"
+              href="https://hisator-notebook.com/"
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+            >
+              HisatorNotebook 公式サイトを見る ↗
+            </a>
+            <span class="sponsor-platform-note">Windows 10/11 · Android 8.0+ · 30言語対応</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ====================================================================
+         CHAPTER 04: GAME APP DEVELOPMENT
+         ==================================================================== -->
+    <section class="chapter alt-band" id="game-dev">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 04 · <span class="domain-tag game">GAME APP DEVELOPMENT</span></p>
+          <h2 class="chapter-title">ゲームアプリ開発技術：ゲームエンジン・物理とAI・3D描画パイプライン・オンライン同期</h2>
+          <p class="chapter-lead">
+            ゲームアプリは「毎フレーム16.6ms以内で入力・物理・AI・オーディオ・3D描画をすべて終わらせる」リアルタイムシステムです。
+            エンジンの内部構造からGPUシェーダー、GCスパイク回避、遅延を感じさせないマルチプレイ通信までを網羅します。
+          </p>
+        </header>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">主要ゲームエンジン ＆ 実行基盤</h3>
+                <p class="card-subtitle">Unity · Unreal Engine 5 · Godot 4 · Cocos · WebGPU · Bevy</p>
+              </div>
+              <span class="domain-tag game">Game Engines</span>
+            </div>
+            <p>
+              プラットフォーム展開・アート品質・チーム規模・ライセンス条件に応じて最適なエンジンを選定します。
+            </p>
+            <ul class="spec-list">
+              <li><strong>Unity (C#)</strong>：スマホゲームのデファクト。軽量なURP、高精細HDRP、大量オブジェクトをデータ指向並列処理するDOTS / Burst / ECS、Addressables動的アセット配信が強み。</li>
+              <li><strong>Unreal Engine 5 (C++ / Blueprint)</strong>：AAA品質の最高峰。仮想化ジオメトリ（Nanite）、リアルタイム間接光（Lumen）、粒子演算（Niagara）、対戦スキル基盤（GAS）を標準搭載。</li>
+              <li><strong>Godot 4 (GDScript / C#)</strong>：MITライセンス完全無料。軽量起動・直感的なノードツリー構造で2D/インディー3D開発の支持が急増。</li>
+              <li><strong>Webゲーム ＆ 内製基盤</strong>：インストール不要のCocos Creator / Three.js / Babylon.js / WebGPU（WGSL）、純ECSのRust Bevyやコンソール向け自作C++エンジン。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">ゲームループ・物理演算・ECS・ゲームAI</h3>
+                <p class="card-subtitle">Fixed Timestep · PhysX / Jolt / Box2D · Behavior Tree · A*</p>
+              </div>
+              <span class="domain-tag game">Simulation &amp; AI</span>
+            </div>
+            <p>
+              「気持ちよい手触り」と「バグらない再現性」を支えるシミュレーション層のコアアルゴリズム群です。
+            </p>
+            <ul class="spec-list">
+              <li><strong>固定タイムステップ</strong>：描画FPSと物理更新（FixedUpdate 1/60s等）を分離し、フレーム落ち時の壁すり抜け（トンネリング）と端末差による挙動ブレを排除。</li>
+              <li><strong>衝突判定と物理エンジン</strong>：広域判定（BVH・四分木/八分木・AABB）で候補を絞り、詳細判定（SAT・GJK/EPA）で接触点を算出。PhysX / Jolt Physics / Box2Dを活用。</li>
+              <li><strong>ECS（データ指向設計）</strong>：座標や速度を連続配列（SoA）で保持しCPUキャッシュヒット率を極限化。数万体の弾幕・群衆も60fpsで動作。</li>
+              <li><strong>ゲームAIと経路探索</strong>：FSM（状態機械）、Behavior Tree、Utility AI、GOAPで敵の意思決定を組み、NavMesh上のA*（A-star）で最短経路を移動。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">3D/2Dグラフィックス ＆ パフォーマンス最適化</h3>
+                <p class="card-subtitle">MVP変換 · HLSL / GLSL / WGSL · PBR · バッチング · メモリ制御</p>
+              </div>
+              <span class="domain-tag game">Graphics &amp; GPU</span>
+            </div>
+            <p>
+              特にスマホゲームでは「バッテリー発熱によるサーマルスロットリング」との戦いが本質です。CPU・GPU・メモリ帯域の3軸をプロファイラで追い込みます。
+            </p>
+            <ul class="spec-list">
+              <li><strong>レンダリングパイプライン</strong>：モデル→ワールド→ビュー→射影（MVP行列）で頂点を変換し、ラスタライズ後の各ピクセルをフラグメントシェーダー（PBR：Metallic/Roughness/NormalMap）で陰影計算。</li>
+              <li><strong>描画負荷の削減</strong>：GPUインスタンシング・静的/動的バッチング・SRP Batcherによるドローコール削減、距離に応じたLOD切替、オクルージョンカリング、オーバードロー抑制。</li>
+              <li><strong>メモリ＆GC最適化</strong>：テクスチャハードウェア圧縮（モバイルASTC / PC BC7）、オブジェクトプールによる弾丸/エフェクト再利用でプレイ中のヒープ確保とGCスパイクを撲滅。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">オンライン・マルチプレイ・チート対策・ライブ運営</h3>
+                <p class="card-subtitle">UDP / QUIC · Client Prediction · GGPO · Agones · PlayFab</p>
+              </div>
+              <span class="domain-tag game">Netcode &amp; LiveOps</span>
+            </div>
+            <p>
+              オンラインゲームは「地球の反対側とも戦える低遅延同期」と「絶対に改ざんさせないセキュリティ」「長期イベント運営」を同時に成立させる必要があります。
+            </p>
+            <ul class="spec-list">
+              <li><strong>通信プロトコル</strong>：非同期ソシャゲやガチャはHTTP/2・gRPC、リアルタイム対戦はHead-of-Line Blockingを避けるためUDP / QUIC / WebRTCを採用。</li>
+              <li><strong>遅延隠蔽ネットコード</strong>：サーバー権威型で不正を封じつつ、自キャラは<strong>クライアント予測＋リコンシリエーション</strong>、他キャラは<strong>エンティティ補間</strong>、格闘系は<strong>GGPOロールバック</strong>を実装。</li>
+              <li><strong>ゲームサーバー＆LiveOps</strong>：マッチメイキング（Open Match / Photon）、専用サーバー自動配備（Kubernetes + Agones）、サーバー側課金レシート検証、メモリ改ざん検知・異常ログ監視、CDN差分アセット配信。</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Inline SVG Diagram: 3D Graphics Rendering Pipeline -->
+        <div class="diagram-box" aria-label="リアルタイム3Dグラフィックス・レンダリングパイプライン図">
+          <svg viewBox="0 0 920 154" width="100%" role="img" aria-label="CPUからGPUへの3D描画パイプライン：入力・物理 → MVP頂点シェーダー → ラスタライズ → フラグメントPBRシェーダー → ポストプロセス＆画面出力">
+            <defs>
+              <marker id="arrowHead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+              </marker>
+            </defs>
+            <g font-family="Noto Sans JP, sans-serif" fill="currentColor">
+              <!-- Stage 1 -->
+              <rect x="8" y="24" width="154" height="94" rx="10" fill="var(--bg-page)" stroke="var(--border-strong)" stroke-width="1.5" />
+              <text x="85" y="48" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--domain-game)" font-weight="700">01 CPU / GAME</text>
+              <text x="85" y="70" text-anchor="middle" font-size="13" font-weight="700">入力・物理・カリング</text>
+              <text x="85" y="90" text-anchor="middle" font-size="11" fill="var(--ink-muted)">FixedUpdate / BVH</text>
+              <text x="85" y="106" text-anchor="middle" font-size="11" fill="var(--ink-muted)">Draw Call バッチ化</text>
+
+              <line x1="162" y1="71" x2="192" y2="71" stroke="var(--ink-muted)" stroke-width="1.8" marker-end="url(#arrowHead)" />
+
+              <!-- Stage 2 -->
+              <rect x="196" y="24" width="156" height="94" rx="10" fill="var(--bg-page)" stroke="var(--border-strong)" stroke-width="1.5" />
+              <text x="274" y="48" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--domain-business)" font-weight="700">02 VERTEX SHADER</text>
+              <text x="274" y="70" text-anchor="middle" font-size="13" font-weight="700">頂点変換 (MVP)</text>
+              <text x="274" y="90" text-anchor="middle" font-size="11" fill="var(--ink-muted)">3Dローカル→射影座標</text>
+              <text x="274" y="106" text-anchor="middle" font-size="11" fill="var(--ink-muted)">スキニング・波変形</text>
+
+              <line x1="352" y1="71" x2="382" y2="71" stroke="var(--ink-muted)" stroke-width="1.8" marker-end="url(#arrowHead)" />
+
+              <!-- Stage 3 -->
+              <rect x="386" y="24" width="146" height="94" rx="10" fill="var(--bg-page)" stroke="var(--border-strong)" stroke-width="1.5" />
+              <text x="459" y="48" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--domain-mobile)" font-weight="700">03 RASTERIZER</text>
+              <text x="459" y="70" text-anchor="middle" font-size="13" font-weight="700">ラスタライズ</text>
+              <text x="459" y="90" text-anchor="middle" font-size="11" fill="var(--ink-muted)">三角形→ピクセル分解</text>
+              <text x="459" y="106" text-anchor="middle" font-size="11" fill="var(--ink-muted)">Early-Z 深度カリング</text>
+
+              <line x1="532" y1="71" x2="562" y2="71" stroke="var(--ink-muted)" stroke-width="1.8" marker-end="url(#arrowHead)" />
+
+              <!-- Stage 4 -->
+              <rect x="566" y="24" width="160" height="94" rx="10" fill="var(--bg-page)" stroke="var(--border-strong)" stroke-width="1.5" />
+              <text x="646" y="48" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--domain-game)" font-weight="700">04 FRAGMENT / PBR</text>
+              <text x="646" y="70" text-anchor="middle" font-size="13" font-weight="700">陰影・質感シェーダー</text>
+              <text x="646" y="90" text-anchor="middle" font-size="11" fill="var(--ink-muted)">光源・影・ASTC参照</text>
+              <text x="646" y="106" text-anchor="middle" font-size="11" fill="var(--ink-muted)">PBR (金属度/粗さ)</text>
+
+              <line x1="726" y1="71" x2="756" y2="71" stroke="var(--ink-muted)" stroke-width="1.8" marker-end="url(#arrowHead)" />
+
+              <!-- Stage 5 -->
+              <rect x="760" y="24" width="152" height="94" rx="10" fill="var(--bg-page)" stroke="var(--border-strong)" stroke-width="1.5" />
+              <text x="836" y="48" text-anchor="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="var(--domain-infra)" font-weight="700">05 POST &amp; DISPLAY</text>
+              <text x="836" y="70" text-anchor="middle" font-size="13" font-weight="700">後処理・画面出力</text>
+              <text x="836" y="90" text-anchor="middle" font-size="11" fill="var(--ink-muted)">Bloom / TAA / HDR</text>
+              <text x="836" y="106" text-anchor="middle" font-size="11" fill="var(--ink-muted)">VSync / 60-120Hz</text>
+
+              <!-- Time budget bracket -->
+              <text x="460" y="142" text-anchor="middle" font-size="11.5" font-family="JetBrains Mono, monospace" fill="var(--ink-muted)">
+                ── 全5工程を毎フレーム 16.6ms (60fps) または 8.3ms (120fps) 以内に連続並列実行 ──
+              </text>
+            </g>
+          </svg>
+          <p class="diagram-caption">図：現代GPUにおけるリアルタイム3D描画パイプライン（CPUコマンド生成 → GPU並列シェーダー実行）</p>
+        </div>
+
+        <!-- Interactive Lab 4: Game Loop / A* / Multiplayer Netcode -->
+        <div class="lab-panel" id="lab-game">
+          <div class="lab-header">
+            <div>
+              <p class="lab-eyebrow">INTERACTIVE LAB 04 · GAME ENGINE PLAYGROUND</p>
+              <h3 class="lab-title">実験室③：ゲームループ物理・A*経路探索・マルチプレイ・ネットコード体験</h3>
+            </div>
+            <div class="segmented-control" role="tablist" aria-label="ゲーム実験室モード切替">
+              <button type="button" class="seg-btn is-active" data-game-mode="loop" role="tab">固定vs可変ループ</button>
+              <button type="button" class="seg-btn" data-game-mode="astar" role="tab">A*経路探索</button>
+              <button type="button" class="seg-btn" data-game-mode="net" role="tab">ネットコード予測</button>
+            </div>
+          </div>
+
+          <div class="lab-body">
+            <div class="lab-controls">
+              <!-- Controls Mode A: Loop -->
+              <div id="game-ctrl-loop" class="lab-controls">
+                <div class="control-group">
+                  <label class="control-label" for="gl-fps">
+                    <span>シミュレート描画FPS</span>
+                    <span class="control-value" id="gl-fps-val">24 fps</span>
+                  </label>
+                  <input type="range" class="control-range" id="gl-fps" min="8" max="60" step="2" value="24" />
+                </div>
+                <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; font-weight:600; cursor:pointer;">
+                  <input type="checkbox" id="gl-spike" checked />
+                  <span>GC / シェーダーコンパイル遅延スパイク(140ms)を定期注入</span>
+                </label>
+                <button type="button" class="btn btn-secondary btn-sm" id="gl-loop-reset">カウンタをリセット</button>
+              </div>
+
+              <!-- Controls Mode B: A* -->
+              <div id="game-ctrl-astar" class="lab-controls" hidden>
+                <div class="control-group">
+                  <label class="control-label" for="gl-algo">経路探索アルゴリズム</label>
+                  <select class="control-select" id="gl-algo">
+                    <option value="astar">A* (A-star：実コスト g + 推定距離 h)</option>
+                    <option value="dijkstra">ダイクストラ法 (Dijkstra：推定なし h=0)</option>
+                  </select>
+                </div>
+                <div class="control-group">
+                  <label class="control-label" for="gl-weight">
+                    <span>ヒューリスティック重み (w)</span>
+                    <span class="control-value" id="gl-weight-val">1.0</span>
+                  </label>
+                  <input type="range" class="control-range" id="gl-weight" min="0.5" max="2.5" step="0.5" value="1.0" />
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" id="gl-astar-run">再探索</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="gl-astar-preset">迷路プリセット</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="gl-astar-clear">壁を全消去</button>
+                </div>
+                <p style="margin:0; font-size:0.8rem; color:var(--ink-muted);">
+                  右側のグリッド上をクリック・ドラッグすると壁（障害物）を自由に描けます。
+                </p>
+              </div>
+
+              <!-- Controls Mode C: Netcode -->
+              <div id="game-ctrl-net" class="lab-controls" hidden>
+                <div class="control-group">
+                  <label class="control-label" for="gl-rtt">
+                    <span>ネットワーク往復遅延 (RTT)</span>
+                    <span class="control-value" id="gl-rtt-val">160 ms</span>
+                  </label>
+                  <input type="range" class="control-range" id="gl-rtt" min="20" max="320" step="20" value="160" />
+                </div>
+                <div class="control-group">
+                  <label class="control-label" for="gl-loss">
+                    <span>パケットロス率</span>
+                    <span class="control-value" id="gl-loss-val">5%</span>
+                  </label>
+                  <input type="range" class="control-range" id="gl-loss" min="0" max="25" step="5" value="5" />
+                </div>
+                <label style="display:flex; align-items:center; gap:8px; font-size:0.85rem; font-weight:600; cursor:pointer;">
+                  <input type="checkbox" id="gl-auto" checked />
+                  <span>自動周回移動（OFFで下のボタンから手動操作）</span>
+                </label>
+                <div class="dpad-row" aria-label="手動移動コントローラ">
+                  <button type="button" class="btn btn-secondary btn-xs" data-dpad="left">← 左</button>
+                  <button type="button" class="btn btn-secondary btn-xs" data-dpad="up">↑ 上</button>
+                  <button type="button" class="btn btn-secondary btn-xs" data-dpad="down">↓ 下</button>
+                  <button type="button" class="btn btn-secondary btn-xs" data-dpad="right">→ 右</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lab-stage">
+              <div class="canvas-frame">
+                <canvas id="game-lab-canvas" width="680" height="320" aria-label="ゲームエンジンリアルタイム実験キャンバス"></canvas>
+              </div>
+              <div class="readout-grid cols-3">
+                <div class="readout-box">
+                  <span class="readout-label" id="game-r1-label">固定ステップ衝突</span>
+                  <span class="readout-value" id="game-r1-val">0 回</span>
+                </div>
+                <div class="readout-box">
+                  <span class="readout-label" id="game-r2-label">可変ステップすり抜け</span>
+                  <span class="readout-value" id="game-r2-val">0 回</span>
+                </div>
+                <div class="readout-box">
+                  <span class="readout-label" id="game-r3-label">物理刻み幅</span>
+                  <span class="readout-value" id="game-r3-val">16.67 ms</span>
+                </div>
+              </div>
+              <div class="lab-insight" id="game-insight"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 05: CROSS-CUTTING FOUNDATION (CLOUD, SRE, QA, SECURITY, AI)
+         ==================================================================== -->
+    <section class="chapter" id="cross-cutting">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 05 · <span class="domain-tag infra">CROSS-CUTTING INFRASTRUCTURE &amp; AI</span></p>
+          <h2 class="chapter-title">3領域すべてを支える横断基盤：クラウド・SRE・テスト自動化・セキュリティ・AI組み込み</h2>
+          <p class="chapter-lead">
+            スマホ・業務用・ゲームのどれを作る場合でも、本番環境で安全に動かし続けるためのインフラ、CI/CD、品質保証、セキュリティ、
+            そして最新のオンデバイス＆クラウドAI統合技術は共通の必須教養です。
+          </p>
+        </header>
+
+        <div class="grid-4">
+          <article class="card">
+            <span class="domain-tag infra">CLOUD &amp; CONTAINERS</span>
+            <h3 class="card-title">クラウド・コンテナ・IaC</h3>
+            <p>再現可能なインフラをコード管理し、アクセス急増にも自動追従する現代の実行基盤。</p>
+            <ul class="spec-list">
+              <li><strong>クラウド</strong>：AWS / Google Cloud / Azure / Cloudflare（Workers・R2・CDN・WAF）。</li>
+              <li><strong>実行基盤</strong>：Dockerコンテナ＋Cloud Run / ECS（低運用負荷）、大規模・ゲームサーバーはKubernetes / Agones。</li>
+              <li><strong>IaC ＆ DR</strong>：Terraform / Pulumiで全構成をGit管理。マルチAZ冗長化、自動バックアップとRPO/RTO訓練。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="domain-tag infra">DEVOPS &amp; SRE</span>
+            <h3 class="card-title">CI/CD・可観測性・無停止運用</h3>
+            <p>「壊さずに速く出し、壊れても数分で気づいて復旧する」運用エンジニアリング。</p>
+            <ul class="spec-list">
+              <li><strong>デリバリー</strong>：GitHub Actions、カナリアリリース、Blue-Green切替、Feature Flagsによる機能制御。</li>
+              <li><strong>可観測性の3本柱</strong>：OpenTelemetry標準でLogs・Metrics・Tracesを統合収集（Grafana / Datadog / Sentry / Crashlytics）。</li>
+              <li><strong>SRE指標</strong>：SLI（レイテンシ・エラー率）とSLO、エラーバジェットで開発速度と信頼性を定量管理。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="domain-tag infra">QA &amp; SECURITY</span>
+            <h3 class="card-title">テスト戦略 ＆ セキュリティ</h3>
+            <p>手動テスト依存から脱却し、設計・実装・CIの全段階で不具合と脆弱性を封じ込めます。</p>
+            <ul class="spec-list">
+              <li><strong>テストピラミッド</strong>：高速なUnitテストを土台に、Integration・契約テスト（Pact）・E2E（Playwright / Maestro / Appium）・負荷試験（k6）。</li>
+              <li><strong>ゼロトラスト＆認証</strong>：Passkeys（FIDO2）、TLS 1.3、JWT短期発行＋ローテーション、最小権限IAM。</li>
+              <li><strong>DevSecOps</strong>：SAST（静的解析）、DAST、依存脆弱性＆SBOM自動監視、OWASP Top 10 / MASVS準拠。</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="domain-tag infra">AI &amp; ML INTEGRATION</span>
+            <h3 class="card-title">オンデバイスAI ＆ LLM統合</h3>
+            <p>アプリに自然言語・画像認識・予測・自動化を組み込むための実戦アーキテクチャ。</p>
+            <ul class="spec-list">
+              <li><strong>オンデバイス推論</strong>：Core ML / LiteRT (TFLite) / ONNX Runtime / WebGPUでNPU推論。オフライン動作・遅延ゼロ・通信費ゼロ。</li>
+              <li><strong>LLMアプリ設計</strong>：中継サーバー経由のAPIキー保護、SSEストリーミング応答、Function Calling、RAG（ベクトル＋全文ハイブリッド検索）。</li>
+              <li><strong>品質と安全</strong>：プロンプトインジェクション防御、出力JSONスキーマ検証、自動評価（Evals）とトークン予算制御。</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 06: COMPARISON MATRICES & REFERENCE ARCHITECTURES
+         ==================================================================== -->
+    <section class="chapter alt-band" id="catalog">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 06 · COMPARISON &amp; BLUEPRINTS</p>
+          <h2 class="chapter-title">全技術比較マトリクス ＆ 実戦リファレンス・アーキテクチャ設計図</h2>
+          <p class="chapter-lead">
+            スマホ・業務用・ゲーム・DB/クラウドの主要技術を横並びで比較できるリファレンス表と、
+            そのまま実務のたたき台として使える6つの本番アーキテクチャ構成をまとめました。
+          </p>
+        </header>
+
+        <div class="section-subhead" style="margin-top:0;">
+          <span id="matrix-title">スマホアプリ開発フレームワーク徹底比較</span>
+          <div class="segmented-control" role="tablist" aria-label="比較マトリクス切替">
+            <button type="button" class="seg-btn is-active" data-matrix-tab="mobile" role="tab">スマホFW</button>
+            <button type="button" class="seg-btn" data-matrix-tab="business" role="tab">業務スタック</button>
+            <button type="button" class="seg-btn" data-matrix-tab="game" role="tab">ゲームエンジン</button>
+            <button type="button" class="seg-btn" data-matrix-tab="infra" role="tab">DB・クラウド</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead id="matrix-thead"></thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+        </div>
+
+        <h3 class="section-subhead">6つの実戦リファレンス・アーキテクチャ設計カタログ</h3>
+        <div class="grid-2" id="ref-arch-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHAPTER 07: INTERACTIVE QUIZ & ENGINEERING GLOSSARY
+         ==================================================================== -->
+    <section class="chapter" id="quiz-glossary">
+      <div class="container">
+        <header class="chapter-header">
+          <p class="chapter-eyebrow">CHAPTER 07 · VERIFY &amp; REFERENCE</p>
+          <h2 class="chapter-title">開発技術マスター検定クイズ（全20問）＆ 全領域エンジニア用語辞書（66語）</h2>
+          <p class="chapter-lead">
+            スマホ・業務用・ゲーム・横断基盤の重要設計判断を実戦形式の4択クイズでチェックし、
+            現場で頻出する専門用語を即座に引ける辞書として活用できます。
+          </p>
+        </header>
+
+        <!-- Quiz Widget -->
+        <div class="quiz-card" aria-label="アプリ開発技術マスター検定クイズ">
+          <div class="quiz-top">
+            <div class="chip-group" role="tablist" aria-label="クイズ出題カテゴリ">
+              <button type="button" class="chip-btn is-active" data-quiz-cat="all">全領域 (20問)</button>
+              <button type="button" class="chip-btn" data-quiz-cat="mobile">スマホ (5問)</button>
+              <button type="button" class="chip-btn" data-quiz-cat="business">業務用 (5問)</button>
+              <button type="button" class="chip-btn" data-quiz-cat="game">ゲーム (6問)</button>
+              <button type="button" class="chip-btn" data-quiz-cat="infra">横断基盤 (4問)</button>
+            </div>
+            <div class="mono" style="display:flex; gap:14px; font-size:0.84rem; font-weight:700;">
+              <span id="quiz-counter">問題 1 / 20</span>
+              <span style="color:var(--accent-primary);" id="quiz-score">正解 0 問</span>
+            </div>
+          </div>
+
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%;"></div>
+          </div>
+
+          <div id="quiz-body"></div>
+        </div>
+
+        <!-- Engineering Glossary -->
+        <h3 class="section-subhead">全領域エンジニア用語辞書（検索・カテゴリ絞り込み対応）</h3>
+        <div class="glossary-toolbar">
+          <input
+            type="search"
+            class="glossary-search"
+            id="glossary-search"
+            placeholder="用語・英語表記・キーワードを検索（例: Impeller, RLS, 楽観ロック, GGPO, OpenTelemetry）"
+            aria-label="エンジニア用語辞書を検索"
+          />
+          <span class="mono" style="font-size:0.82rem; color:var(--ink-muted);" id="glossary-count">66 / 66 語</span>
+        </div>
+        <div class="chip-group" id="glossary-cat-bar"></div>
+        <div class="glossary-grid" id="glossary-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SPONSOR BANNER 2: Compact Pre-Footer HisatorNotebook PR Strip
+         ==================================================================== -->
+    <aside class="sponsor-section" aria-label="スポンサー案内：HisatorNotebook">
+      <div class="container">
+        <div class="sponsor-compact">
+          <div class="sponsor-compact-left">
+            <img
+              class="sponsor-compact-logo"
+              src="./assets/hisator-logo.png"
+              width="52"
+              height="52"
+              alt="HisatorNotebook"
+              decoding="async"
+            />
+            <div class="sponsor-compact-text">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:3px;">
+                <span class="sponsor-pr-badge">PR · 広告</span>
+                <span style="font-size:0.76rem; color:var(--ink-muted);">Windows / Android 対応 · 30言語</span>
+              </div>
+              <h3>学んだアプリ開発技術を「自分だけの設計マップ」に整理しませんか？ — HisatorNotebook</h3>
+              <p>マインドマップ・PDF/Markdown編集・広告なし動画学習・3大AI＆AI CLI統合・317資格試験対策を1つに。無料で始められます。</p>
+            </div>
+          </div>
+          <a
+            class="btn btn-primary btn-sm"
+            id="ad-bottom-cta"
+            href="https://hisator-notebook.com/"
+            target="_blank"
+            rel="sponsored noopener noreferrer"
+          >
+            hisator-notebook.com を見る ↗
+          </a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ======================================================================
+       SITE FOOTER WITH REAL-TIME VISITOR COUNTER
+       ====================================================================== -->
+  <footer class="site-footer" id="visitor-counter">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a class="brand" href="#top">
+            <img class="brand-mark" src="./favicon.svg" width="32" height="32" alt="" />
+            <span>
+              <span class="brand-title">アプリ開発技術アトラス</span>
+              <span class="brand-sub">App Development Engineering Atlas</span>
+            </span>
+          </a>
+          <p>
+            スマホアプリ（iOS/Android/クロスプラットフォーム）、業務用アプリ（Web/Desktop/基幹/DB/SSO）、
+            ゲームアプリ（エンジン/物理/シェーダー/ネットコード）、そしてクラウド・SRE・テスト・AI統合まで、
+            現代アプリ開発の全体系をインタラクティブな実験室と設計図で学べるオープン技術リファレンスです。
+          </p>
+        </div>
+
+        <!-- Real-Time Visitor Counter Card -->
+        <div class="visitor-counter-card" aria-label="来客数カウンター">
+          <div class="vc-header">
+            <h2 class="vc-title">来客数カウンター (Visitor Counter)</h2>
+            <span class="vc-status">
+              <span class="vc-dot" id="vc-status-dot" aria-hidden="true"></span>
+              <span id="vc-status-note">集計中...</span>
+            </span>
+          </div>
+          <div class="vc-stats-grid">
+            <div class="vc-stat">
+              <span class="vc-stat-label">累計来客数</span>
+              <span class="vc-stat-num" id="footer-visitor-count">---</span>
+              <span class="vc-stat-sub">TOTAL VISITORS</span>
+            </div>
+            <div class="vc-stat">
+              <span class="vc-stat-label">本日の来客数</span>
+              <span class="vc-stat-num" id="footer-today-count">---</span>
+              <span class="vc-stat-sub" id="vc-today-date">JST TODAY</span>
+            </div>
+            <div class="vc-stat">
+              <span class="vc-stat-label">あなたの訪問</span>
+              <span class="vc-stat-num" id="personal-visit-count">1</span>
+              <span class="vc-stat-sub">YOUR VISITS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 アプリ開発技術アトラス — Published on GitHub Pages</span>
+        <div class="footer-links">
+          <a href="https://hisator-notebook.com/" target="_blank" rel="sponsored noopener noreferrer">
+            <span>HisatorNotebook</span>
+            <span class="sponsor-pr-badge" style="font-size:0.62rem; padding:1px 5px;">広告</span>
+          </a>
+          <a href="https://github.com/PG-Darksan/app-dev-atlas" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="#top">ページ先頭へ ↑</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       GLOBAL SEARCH MODAL (Cmd+K / Ctrl+K)
+       ====================================================================== -->
+  <div class="modal-backdrop" id="search-backdrop" hidden>
+    <div class="search-modal" role="dialog" aria-modal="true" aria-label="サイト内検索">
+      <div class="search-modal-head">
+        <input
+          type="search"
+          class="search-modal-input"
+          id="global-search-input"
+          placeholder="章・実験室・用語を検索（例: Flutter, 楽観ロック, GGPO, A*, OpenTelemetry）..."
+        />
+        <button type="button" class="btn btn-secondary btn-xs" id="search-close-btn">ESC</button>
+      </div>
+      <div class="search-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./simulators.js"></script>
+  <script src="./counter.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
