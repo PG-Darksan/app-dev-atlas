@@ -192,9 +192,9 @@ struct TaskListView: View {
 }`,
       heading: "iOSネイティブ設計のポイント",
       points: [
-        "<strong>@Observable & @MainActor</strong>: Swift 6の厳格なデータ競合チェック（Strict Concurrency）により、バックグラウンドスレッドからUIを触るバグをコンパイル時に排除します。",
-        "<strong>値型（struct）のViewツリー</strong>: View自体は軽量な構造体で、状態変化時にSwiftUIランタイムが最小差分のみMetal描画層へ反映します。",
-        "<strong>OS新機能の初日対応</strong>: Live Activities、WidgetKit、VisionOS、Apple Intelligence連携など最新SDKへ遅延なくアクセスできます。"
+        "<strong>@Observable & @MainActor</strong>: Swift 6の厳格なデータ競合チェック（Strict Concurrency）により、バックグラウンドスレッドからUIを触るバグをコンパイル時に排除する。",
+        "<strong>値型（struct）のViewツリー</strong>: Viewは軽量な構造体で、状態変化時にSwiftUIランタイムが最小差分のみMetal描画層へ反映する。",
+        "<strong>OS新機能の初日対応</strong>: Live Activities、WidgetKit、VisionOS、Apple Intelligence連携など最新SDKへ遅延なく対応できる。"
       ]
     },
     compose: {
@@ -224,9 +224,9 @@ fun TaskListScreen(vm: TaskViewModel = hiltViewModel()) {
 }`,
       heading: "Androidネイティブ設計のポイント",
       points: [
-        "<strong>collectAsStateWithLifecycle</strong>: 画面がバックグラウンドへ回った瞬間にFlow収集を自動停止し、バッテリー消費とメモリリークを防ぎます。",
-        "<strong>Offline-First (Room + Flow)</strong>: ローカルSQLite（Room）の変更をリアクティブに購読するため、通信断でも画面が即座に表示されます。",
-        "<strong>スマートなRecomposition</strong>: 不変データクラスと安定した`key`指定により、変更された行だけを再コンポーズして60/120fpsを維持します。"
+        "<strong>collectAsStateWithLifecycle</strong>: 画面がバックグラウンドへ回った瞬間にFlow収集を自動停止し、バッテリー消費とメモリリークを防ぐ。",
+        "<strong>Offline-First (Room + Flow)</strong>: ローカルSQLite（Room）の変更をリアクティブに購読するため、通信断でも画面が即座に表示される。",
+        "<strong>スマートなRecomposition</strong>: 不変データクラスと安定した`key`指定により、変更された行だけを再コンポーズして60/120fpsを維持する。"
       ]
     },
     flutter: {
@@ -264,9 +264,9 @@ class TaskListPage extends ConsumerWidget {
 }`,
       heading: "Flutter設計のポイント",
       points: [
-        "<strong>独自描画エンジン（Impeller）</strong>: OS標準UI部品に依存せずGPUへ直接描画するため、iOS/Android間でピクセル単位の一貫したUIと高速アニメーションを両立します。",
-        "<strong>AOTネイティブコンパイル</strong>: リリース時はARMマシン語へ事前コンパイルされ、JSブリッジを介さず高速に動作します。",
-        "<strong>Riverpodによる型安全DI＆状態管理</strong>: `AsyncValue.when` で読み込み・エラー・成功の3状態を網羅的にハンドルできます。"
+        "<strong>独自描画エンジン（Impeller）</strong>: OS標準UI部品に依存せずGPUへ直接描画するため、iOS/Android間でピクセル単位で一貫したUIと高速アニメーションを両立する。",
+        "<strong>AOTネイティブコンパイル</strong>: リリース時はARMマシン語へ事前コンパイルされ、JSブリッジを介さず高速に動作する。",
+        "<strong>Riverpodによる型安全DI＆状態管理</strong>: `AsyncValue.when` で読み込み・エラー・成功の3状態を網羅的にハンドルできる。"
       ]
     },
     reactnative: {
@@ -301,9 +301,9 @@ export function TaskListScreen() {
 }`,
       heading: "React Native (New Architecture) のポイント",
       points: [
-        "<strong>JSI + Fabric + TurboModules</strong>: 旧来の非同期JSONブリッジを廃止し、C++経由でJavaScript（Hermes）からネイティブオブジェクトを直接・同期呼び出し可能になりました。",
-        "<strong>Web開発チームとの資産共有</strong>: TypeScript・React・TanStack Queryの知見やビジネスロジックをWebフロントエンドと共有できます。",
-        "<strong>Expo + EASエコシステム</strong>: ネイティブビルド自動化や審査不要のJSパッチ配信（EAS Update）でリリース回転率を高められます。"
+        "<strong>JSI + Fabric + TurboModules</strong>: 旧来の非同期JSONブリッジを廃止し、C++経由でJavaScript（Hermes）からネイティブオブジェクトを直接・同期的に呼び出せる。",
+        "<strong>Web開発チームとの資産共有</strong>: TypeScript・React・TanStack Queryの知見やビジネスロジックをWebフロントエンドと共有できる。",
+        "<strong>Expo + EASエコシステム</strong>: ネイティブビルド自動化や審査不要のJSパッチ配信（EAS Update）でリリース回転率を高められる。"
       ]
     }
   };
@@ -624,7 +624,7 @@ export function TaskListScreen() {
       q: "120Hz駆動（ProMotion等）のスマートフォン画面で、コマ落ち（ジャンク）を一切起こさずに1フレームを描画するための時間予算（Frame Budget）は約何ミリ秒か？",
       options: ["約 33.3 ms", "約 16.6 ms", "約 8.3 ms", "約 2.0 ms"],
       answer: 2,
-      explain: "1秒（1000ms）÷ 120フレーム = 約8.33msです。60Hzでは16.6msですが、120Hz端末ではメインスレッドでの重いJSONパースや同期I/Oが数ms入るだけで即座にフレームドロップが発生します。"
+      explain: "1秒（1000ms）÷ 120フレーム = 約8.33ms。60Hzでは16.6msだが、120Hz端末ではメインスレッドでの重いJSONパースや同期I/Oが数ms入るだけでフレームドロップが発生する。"
     },
     {
       category: "mobile",
@@ -637,7 +637,7 @@ export function TaskListScreen() {
         "サーバー側で画像を生成して毎フレーム転送しているため"
       ],
       answer: 1,
-      explain: "FlutterはDartをネイティブコードへAOTコンパイルし、プラットフォームの標準UIウィジェットを介さず独自のImpeller（旧Skia）エンジンでCanvas/GPUへ直接描画します。"
+      explain: "FlutterはDartをネイティブコードへAOTコンパイルし、プラットフォーム標準のUIウィジェットを介さず独自のImpeller（旧Skia）エンジンでCanvas/GPUへ直接描画する。"
     },
     {
       category: "mobile",
@@ -650,7 +650,7 @@ export function TaskListScreen() {
         "プッシュ通知の受信不可"
       ],
       answer: 1,
-      explain: "旧React NativeはJSとNativeの間で毎回JSON文字列化して非同期ブリッジ通信を行っていました。JSI（JavaScript Interface）によりC++経由でネイティブオブジェクトを直接・同期呼び出しできるようになりました。"
+      explain: "旧React NativeはJSとNativeの間で毎回JSON文字列化して非同期ブリッジ通信を行っていた。JSI（JavaScript Interface）によりC++経由でネイティブオブジェクトを直接・同期的に呼び出せるようになった。"
     },
     {
       category: "mobile",
@@ -663,7 +663,7 @@ export function TaskListScreen() {
         "アプリのソースコード内に定数として埋め込み"
       ],
       answer: 1,
-      explain: "UserDefaultsや通常のSharedPreferencesは平文XML/plistで端末解析時に読み取られる危険があります。OSのハードウェア保護機構と連携するKeychain / Android Keystoreを使うのが鉄則です。"
+      explain: "UserDefaultsや通常のSharedPreferencesは平文XML/plistで、端末解析時に読み取られる危険がある。OSのハードウェア保護機構と連携するKeychain / Android Keystoreを使うのが鉄則。"
     },
     {
       category: "mobile",
@@ -676,7 +676,7 @@ export function TaskListScreen() {
         "オフライン時はアプリを強制終了する"
       ],
       answer: 1,
-      explain: "UIは常にローカルDBを購読（Observe）して即座に描画し、ネットワーク層はバックグラウンドで差分同期と競合解決を行う設計が、モバイルの体感速度と堅牢性を最大化します。"
+      explain: "UIは常にローカルDBを購読（Observe）して即座に描画し、ネットワーク層はバックグラウンドで差分同期と競合解決を行う設計が、モバイルの体感速度と堅牢性を最大化する。"
     },
     {
       category: "business",
@@ -689,7 +689,7 @@ export function TaskListScreen() {
         "キャッシュポイズニング"
       ],
       answer: 1,
-      explain: "排他制御なしで Read-Modify-Write を並列実行すると、後から書いたトランザクションが先の更新を上書きする「Lost Update」が起きます。悲観ロック（SELECT FOR UPDATE）や楽観ロック（version列のCAS更新）で防ぎます。"
+      explain: "排他制御なしで Read-Modify-Write を並列実行すると、後から書いたトランザクションが先の更新を上書きする「Lost Update」が起きる。悲観ロック（SELECT FOR UPDATE）や楽観ロック（version列のCAS更新）で防ぐ。"
     },
     {
       category: "business",
@@ -702,7 +702,7 @@ export function TaskListScreen() {
         "DBのインデックスをすべて削除する"
       ],
       answer: 1,
-      explain: "分散ネットワークでは「送信成功したが応答だけロストした」事象が必ず起こります。ユニークなIdempotency-KeyをDB一意制約と組み合わせて記録することで、何度再送されても1回だけ実行される冪等性を保証できます。"
+      explain: "分散ネットワークでは「送信成功したが応答だけロストした」事象が必ず起こる。ユニークなIdempotency-KeyをDB一意制約と組み合わせて記録すれば、何度再送されても1回だけ実行される冪等性を保証できる。"
     },
     {
       category: "business",
@@ -715,7 +715,7 @@ export function TaskListScreen() {
         "CSS Scoping"
       ],
       answer: 1,
-      explain: "PostgreSQLのRLS（Row Level Security）を設定すると、セッションに設定されたtenant_idと一致する行しかDBエンジン自身が返さなくなるため、アプリ層のバグによるテナント越境を強固に防げます。"
+      explain: "PostgreSQLのRLS（Row Level Security）を設定すると、セッションに設定されたtenant_idと一致する行しかDBエンジン自身が返さなくなるため、アプリ層のバグによるテナント越境を防げる。"
     },
     {
       category: "business",
@@ -728,7 +728,7 @@ export function TaskListScreen() {
         "ロック競合が極めて激しい人気チケット争奪戦に最適である"
       ],
       answer: 1,
-      explain: "Web業務アプリの「画面を開いて数分入力してから保存」する操作ではDBロックを保持し続けられないため、version列を用いた楽観ロックが標準です。逆に極端に競合が集中する処理では悲観ロックやキュー直列化が向きます。"
+      explain: "Web業務アプリの「画面を開いて数分入力してから保存」する操作ではDBロックを保持し続けられないため、version列を用いた楽観ロックが標準。極端に競合が集中する処理では悲観ロックやキュー直列化が向く。"
     },
     {
       category: "business",
@@ -741,7 +741,7 @@ export function TaskListScreen() {
         "WebRTC / STUN"
       ],
       answer: 1,
-      explain: "モダンなWeb/モバイル業務アプリではOAuth 2.0ベースのOpenID Connect（OIDC）が主流で、レガシー含む大企業エンタープライズ連携ではXMLベースのSAML 2.0も広く併用されます。"
+      explain: "モダンなWeb/モバイル業務アプリではOAuth 2.0ベースのOpenID Connect（OIDC）が主流。レガシー含む大企業エンタープライズ連携ではXMLベースのSAML 2.0も広く併用される。"
     },
     {
       category: "game",
@@ -754,7 +754,7 @@ export function TaskListScreen() {
         "通信量をゼロにするため"
       ],
       answer: 1,
-      explain: "可変dtをそのまま物理に使うと、一瞬200msのカクつきが起きただけでオブジェクトが一気に壁を突き抜けてしまいます。固定dt（例：1/60秒）で物理ステップを刻み、描画時だけ補間するのがゲームループの鉄則です。"
+      explain: "可変dtをそのまま物理に使うと、一瞬200msのカクつきでオブジェクトが壁を突き抜ける。固定dt（例：1/60秒）で物理ステップを刻み、描画時だけ補間するのがゲームループの鉄則。"
     },
     {
       category: "game",
@@ -767,7 +767,7 @@ export function TaskListScreen() {
         "UDPは自動的に3Dモデルを圧縮してくれるから"
       ],
       answer: 1,
-      explain: "アクションゲームでは「0.5秒前の古い位置の再送」より「今の最新位置」が重要です。TCPの再送待機（HoL Blocking）は操作フリーズを生むため、UDP上で必要な情報だけ信頼性制御する設計が基本です。"
+      explain: "アクションゲームでは「0.5秒前の古い位置の再送」より「今の最新位置」が重要。TCPの再送待機（HoL Blocking）は操作フリーズを生むため、UDP上で必要な情報だけ信頼性制御する設計が基本。"
     },
     {
       category: "game",
@@ -780,7 +780,7 @@ export function TaskListScreen() {
         "毎フレーム全マップデータをHTTP POSTで送信する"
       ],
       answer: 0,
-      explain: "自分の入力は即座にクライアント上で先行移動（予測）させ、後から届いたサーバーの確定状態とズレた場合のみ巻き戻し再計算（リコンシリエーション）を行うことで、快適さとチート耐性を両立します。"
+      explain: "自分の入力は即座にクライアント上で先行移動（予測）させ、後から届いたサーバーの確定状態とズレた場合のみ巻き戻し再計算（リコンシリエーション）を行うことで、快適さとチート耐性を両立する。"
     },
     {
       category: "game",
@@ -793,7 +793,7 @@ export function TaskListScreen() {
         "画面解像度を4K固定にする"
       ],
       answer: 1,
-      explain: "CPUからGPUへの描画命令（ドローコール）が多すぎると描画前にCPUが詰まります。同一マテリアルのバッチングやGPUインスタンシング（草木・弾丸の一括描画）、LOD、オクルージョンカリングで負荷を劇的に下げます。"
+      explain: "CPUからGPUへの描画命令（ドローコール）が多すぎると描画前にCPUが詰まる。同一マテリアルのバッチングやGPUインスタンシング（草木・弾丸の一括描画）、LOD、オクルージョンカリングで負荷を大きく下げる。"
     },
     {
       category: "game",
@@ -806,7 +806,7 @@ export function TaskListScreen() {
         "フレームレート上限を解除する"
       ],
       answer: 0,
-      explain: "毎フレーム大量のオブジェクトをInstantiate/Destroyするとヒープ割り当てが蓄積し、Stop-the-WorldのGCスパイクが発生します。オブジェクトプールと値型（struct）活用でフレーム中のヒープ確保ゼロを目指します。"
+      explain: "毎フレーム大量のオブジェクトをInstantiate/Destroyするとヒープ割り当てが蓄積し、Stop-the-WorldのGCスパイクが発生する。オブジェクトプールと値型（struct）活用でフレーム中のヒープ確保ゼロを目指す。"
     },
     {
       category: "game",
@@ -819,7 +819,7 @@ export function TaskListScreen() {
         "GPU専用命令しか使わないため"
       ],
       answer: 1,
-      explain: "A*は評価関数 f(n) = g(n) + h(n) を用います。h(n)が実距離を超えない（許容的：admissible）条件を満たせば、最短経路を保証しつつ探索ノード数を大幅に削減できます。"
+      explain: "A*は評価関数 f(n) = g(n) + h(n) を用いる。h(n)が実距離を超えない（許容的：admissible）条件を満たせば、最短経路を保証しつつ探索ノード数を大幅に削減できる。"
     },
     {
       category: "infra",
@@ -832,7 +832,7 @@ export function TaskListScreen() {
         "Dev / Staging / Prod"
       ],
       answer: 1,
-      explain: "OpenTelemetry標準で「メトリクスで異常を検知し、分散トレースでボトルネック区間を特定し、紐づく構造化ログで根本原因を調べる」体制が現代SREの基本です。"
+      explain: "OpenTelemetry標準で「メトリクスで異常を検知し、分散トレースでボトルネック区間を特定し、紐づく構造化ログで根本原因を調べる」体制が現代SREの基本。"
     },
     {
       category: "infra",
@@ -845,7 +845,7 @@ export function TaskListScreen() {
         "アプリストアがテキスト出力を禁止しているため"
       ],
       answer: 1,
-      explain: "アプリ内の文字列は難読化しても抽出可能です。必ず自社バックエンド（Relayサーバー）経由で認証・レート制限付きで呼び出すか、ユーザーが自身のAPIキーを端末暗号化領域へ入力する設計にします。"
+      explain: "アプリ内の文字列は難読化しても抽出できる。自社バックエンド（Relayサーバー）経由で認証・レート制限付きで呼び出すか、ユーザーが自身のAPIキーを端末の暗号化領域へ入力する設計にする。"
     },
     {
       category: "infra",
@@ -858,7 +858,7 @@ export function TaskListScreen() {
         "シャドーIT"
       ],
       answer: 1,
-      explain: "カナリアリリースとFeature Flags（機能フラグ）を組み合わせることで、異常検知時に数秒〜数分で旧挙動へ切り戻し（ロールバック）できる安全なリリース体制を作れます。"
+      explain: "カナリアリリースとFeature Flags（機能フラグ）を組み合わせると、異常検知時に数秒〜数分で旧挙動へ切り戻し（ロールバック）できる安全なリリース体制を作れる。"
     },
     {
       category: "infra",
@@ -871,7 +871,7 @@ export function TaskListScreen() {
         "本番環境での障害訓練"
       ],
       answer: 2,
-      explain: "ビジネスロジックや計算・状態遷移を検証するユニットテストを大量かつ高速（数秒以内）に回し、その上に統合テスト、最上部に重要な業務フローだけを絞ったE2Eテストを置くことで、保守コストと品質のバランスが最適化されます。"
+      explain: "ビジネスロジックや計算・状態遷移を検証するユニットテストを大量かつ高速（数秒以内）に回し、その上に統合テスト、最上部に重要な業務フローだけを絞ったE2Eテストを置くと、保守コストと品質のバランスが最適化される。"
     }
   ];
 

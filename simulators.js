@@ -81,25 +81,25 @@ window.ATLAS_SIMULATORS = (function () {
           rec.lang = "Swift 6 (Strict Concurrency)";
           rec.arch = "MVVM / TCA + SwiftData (Offline-First)";
           rec.scores = [78, 98, 92, 74, 72];
-          rec.rationale = "iOS専業・最高品質の操作感とOS新機能（Widget/Live Activities/Metal）を最速で引き出せる純正ネイティブ構成です。";
+          rec.rationale = "iOS専業。最高品質の操作感とOS新機能（Widget/Live Activities/Metal）を最速で引き出せる純正ネイティブ構成。";
         } else if (perf === "extreme" && team === "large") {
           rec.client = "SwiftUI (iOS) + Jetpack Compose (Android)";
           rec.lang = "Swift 6 / Kotlin (+ KMP共通層)";
           rec.arch = "Clean Architecture + KMP共通ドメイン";
           rec.scores = [62, 99, 96, 78, 58];
-          rec.rationale = "大規模チームで妥協のない60/120fps品質を狙う場合、UIは各OSネイティブ、通信・DB・業務ロジックはKotlin Multiplatformで共有するのが現代の王道です。";
+          rec.rationale = "大規模チームで妥協のない60/120fps品質を狙う場合、UIは各OSネイティブ、通信・DB・業務ロジックはKotlin Multiplatformで共有するのが現代の王道。";
         } else if (team === "web_heavy") {
           rec.client = "React Native (New Architecture + Expo)";
           rec.lang = "TypeScript (Webと型・ロジック共有)";
           rec.arch = "Feature-Sliced + TanStack Query + MMKV";
           rec.scores = [92, 84, 86, 95, 90];
-          rec.rationale = "WebフロントエンドのTypeScript/React人材をそのまま活かせる構成。Fabric/JSIで旧ブリッジの遅延も大幅に解消されています。";
+          rec.rationale = "WebフロントエンドのTypeScript/React人材をそのまま活かせる構成。Fabric/JSIで旧ブリッジの遅延も大幅に解消された。";
         } else {
           rec.client = "Flutter (Impeller GPU描画)";
           rec.lang = "Dart 3 (AOTネイティブコンパイル)";
           rec.arch = "Riverpod + Drift(SQLite) + Clean層分離";
           rec.scores = [94, 91, 88, 86, 92];
-          rec.rationale = "単一コードベースでiOS/Android同一UIと高フレームレートを両立。少人数〜中規模チームの製品投入速度と品質のバランスが最優秀です。";
+          rec.rationale = "単一コードベースでiOS/Android同一UIと高フレームレートを両立。少人数〜中規模チームの製品投入速度と品質のバランスが最良。";
         }
         rec.backend = strict === "high" ? "Go / Spring Boot + OpenAPI (BFF)" : "TypeScript (Hono/NestJS) or Go API";
         rec.db = strict === "offline" ? "SQLite(端末SSOT) + PostgreSQL(差分同期)" : "PostgreSQL + Redis + Cloudflare R2";
@@ -112,20 +112,20 @@ window.ATLAS_SIMULATORS = (function () {
           rec.arch = "MVVM + ローカルSQLiteキャッシュ + 帳票PDF";
           rec.scores = perf === "extreme" ? [76, 95, 92, 82, 78] : [85, 92, 88, 78, 88];
           rec.rationale = perf === "extreme"
-            ? "Windows業務端末・Active Directory連携・バーコード/周辺機器制御に最強の.NETネイティブ構成です。"
-            : "Electronのメモリ消費（数百MB）を回避しつつ、Web技術で高速なマルチOS業務デスクトップを実現するTauri構成です。";
+            ? "Windows業務端末・Active Directory連携・バーコード/周辺機器制御に強い.NETネイティブ構成。"
+            : "Electronのメモリ消費（数百MB）を避けつつ、Web技術で高速なマルチOS業務デスクトップを実現するTauri構成。";
         } else if (team === "small" && strict !== "high") {
           rec.client = "Next.js (TypeScript) + TanStack Table";
           rec.lang = "TypeScript Full-Stack (or kintone併用)";
           rec.arch = "モジュラーモノリス + Zod型バリデーション";
           rec.scores = [94, 82, 85, 94, 92];
-          rec.rationale = "少人数で業務SaaS・社内管理システムを素早く立ち上げ、将来の機能拡張にも耐える型安全なTypeScript統一構成です。";
+          rec.rationale = "少人数で業務SaaS・社内管理システムを素早く立ち上げ、将来の機能拡張にも耐える型安全なTypeScript統一構成。";
         } else {
           rec.client = "React / Next.js (厳格TypeScript + デザインシステム)";
           rec.lang = strict === "high" ? "Java (Spring Boot) or C# (ASP.NET Core)" : "Go / TypeScript (NestJS)";
           rec.arch = "DDD + モジュラーモノリス + OIDC/SAML SSO";
           rec.scores = [74, 89, 97, 88, 74];
-          rec.rationale = "10年保守・厳格な監査・複雑な勘定や在庫トランザクションを支える堅牢なエンタープライズ構成。RLSと監査ログを最初から組み込みます。";
+          rec.rationale = "10年保守・厳格な監査・複雑な勘定や在庫トランザクションを支える堅牢なエンタープライズ構成。RLSと監査ログを最初から組み込む。";
         }
         rec.backend = strict === "high" ? "Spring Boot / ASP.NET Core + Outbox + Kafka" : "Go / NestJS / FastAPI + OpenAPI";
         rec.db = strict === "high" ? "PostgreSQL (HA + RLS + 楽観/悲観ロック) + Redis" : "PostgreSQL + Redis Cache-Aside";
@@ -138,25 +138,25 @@ window.ATLAS_SIMULATORS = (function () {
           rec.lang = "TypeScript + WGSLシェーダー";
           rec.arch = "固定タイムステップ + アセット遅延読込";
           rec.scores = [90, 76, 84, 92, 95];
-          rec.rationale = "ストア審査や大容量DLなしでURLクリック即プレイが可能。WebGPUの普及によりブラウザでも本格的な3D表現が現実的です。";
+          rec.rationale = "ストア審査や大容量DLなしでURLクリック即プレイが可能。WebGPUの普及でブラウザでも本格的な3D表現が現実的。";
         } else if (perf === "extreme") {
           rec.client = "Unreal Engine 5 (Nanite / Lumen / Niagara)";
           rec.lang = "C++ (コア) + Blueprint (演出/試作)";
           rec.arch = "GAS (Gameplay Ability System) + 専用サーバー";
           rec.scores = [60, 99, 86, 68, 56];
-          rec.rationale = "AAA級フォトリアル3D・大規模オープンワールド・ハイエンド対戦アクションにおけるデファクト構成です。";
+          rec.rationale = "AAA級フォトリアル3D・大規模オープンワールド・ハイエンド対戦アクションのデファクト構成。";
         } else if (team === "small" && strict !== "high") {
           rec.client = "Godot 4 (完全無料 MIT) or Unity Personal";
           rec.lang = "GDScript / C#";
           rec.arch = "シーンツリー + 固定物理ステップ + オブジェクトプール";
           rec.scores = [92, 85, 86, 82, 98];
-          rec.rationale = "個人〜少人数での2D/軽量3D開発に最適。ライセンス懸念が少なく、試作からマルチプラットフォーム出力まで高速に回せます。";
+          rec.rationale = "個人〜少人数での2D/軽量3D開発に最適。ライセンス懸念が少なく、試作からマルチプラットフォーム出力まで高速に回せる。";
         } else {
           rec.client = "Unity (URP + Addressables + DOTS/Burst)";
           rec.lang = "C# (ゼロアロケーション設計)";
           rec.arch = "ECS/MVP分離 + サーバー権威型ライブ運営";
           rec.scores = [86, 90, 88, 92, 82];
-          rec.rationale = "スマホゲーム市場の最大エコシステム。アセット配信・広告/課金SDK・中低スペック端末向け最適化ノウハウが圧倒的に豊富です。";
+          rec.rationale = "スマホゲーム市場の最大エコシステム。アセット配信・広告/課金SDK・中低スペック端末向け最適化ノウハウが豊富。";
         }
         rec.backend = strict === "high" ? "Dedicated Server (Agones/UDP 60Hz) + Go API" : "Go / C# API + Photon / PlayFab";
         rec.db = "Redis (ランキング/セッション) + MySQL/Spanner + BigQuery分析";
@@ -302,28 +302,28 @@ window.ATLAS_SIMULATORS = (function () {
         lanes: ["UI / Main Thread", "Background Worker", "Metal / Vulkan GPU"],
         baseMs: { scroll: 3.1, anim: 4.2, json: 4.8, heavy: 6.4 },
         mem: "58 MB",
-        note: "OSのネイティブ描画（Metal / Vulkan）を直接叩くためオーバーヘッド最小。120Hz（8.3ms予算）でも余裕を持って滑らかに描画できます。"
+        note: "OSのネイティブ描画（Metal / Vulkan）を直接叩くためオーバーヘッド最小。120Hz（8.3ms予算）でも余裕を持って滑らかに描画できる"
       },
       flutter: {
         name: "Flutter (Dart AOT + Impeller)",
         lanes: ["UI Thread (Dart)", "Raster Thread", "GPU (Impeller)"],
         baseMs: { scroll: 3.6, anim: 4.5, json: 5.9, heavy: 7.4 },
         mem: "84 MB",
-        note: "DartのUIスレッドとRasterスレッドが分離され、Impellerが事前コンパイル済みシェーダーでGPU描画するため、複雑なカスタムアニメーションでも高安定です。"
+        note: "DartのUIスレッドとRasterスレッドが分離され、Impellerが事前コンパイル済みシェーダーでGPU描画するため、複雑なカスタムアニメーションでも安定する"
       },
       rn: {
         name: "React Native (Fabric / JSI)",
         lanes: ["JS Thread (Hermes)", "UI / Shadow Tree", "Native GPU"],
         baseMs: { scroll: 5.2, anim: 6.8, json: 9.8, heavy: 11.2 },
         mem: "102 MB",
-        note: "JSIにより旧来の非同期JSONブリッジは解消されましたが、JSスレッド側で重い計算を行うとフレーム遅延が起きやすいため、Reanimated（UIスレッド実行）やWorklet活用が鍵です。"
+        note: "JSIにより旧来の非同期JSONブリッジは解消されましたが、JSスレッド側で重い計算を行うとフレーム遅延が起きやすいため、Reanimated（UIスレッド実行）やWorkletの活用が鍵"
       },
       webview: {
         name: "Hybrid / WebView (PWA)",
         lanes: ["DOM / JS Main", "Style / Layout", "Browser Compositor"],
         baseMs: { scroll: 8.6, anim: 11.4, json: 14.5, heavy: 17.8 },
         mem: "148 MB",
-        note: "Web資産を即再利用できる一方、DOM再計算・スタイル解決・ブラウザエンジン常駐コストが重く、120Hz高速スクロールや重いアニメーションではコマ落ち（Jank）しやすくなります。"
+        note: "Web資産を即再利用できる一方、DOM再計算・スタイル解決・ブラウザエンジン常駐コストが重く、120Hz高速スクロールや重いアニメーションではコマ落ち（Jank）しやすい"
       }
     };
 
@@ -584,7 +584,7 @@ window.ATLAS_SIMULATORS = (function () {
         finalStock = 3; // Lost updates overwrite each other!
         integrityOk = false;
         elapsedMs = 46;
-        note = "<strong>致命的な不整合（Lost Update）発生：</strong>在庫5個に対して8件の注文が確定したにもかかわらず、同時上書きでDB在庫は「3」と記録されました。排他制御なしの Read-Modify-Write は実務厳禁です。";
+        note = "<strong>致命的な不整合（Lost Update）発生：</strong>在庫5個に対して8件の注文が確定したにもかかわらず、同時上書きでDB在庫は「3」と記録された。排他制御なしの Read-Modify-Write は実務厳禁。";
       } else if (mode === "pessimistic") {
         // Serialized via SELECT FOR UPDATE row lock
         for (let i = 0; i < TOTAL_REQ; i++) {
@@ -604,7 +604,7 @@ window.ATLAS_SIMULATORS = (function () {
         finalStock = 0;
         integrityOk = true;
         elapsedMs = 185;
-        note = "<strong>悲観ロック（SELECT ... FOR UPDATE）：</strong>対象行を物理的にロックし直列化するため100%整合性を保てます。ただし人気商品へアクセスが集中するとロック待ち行列が長くなり、接続プール枯渇リスクがあります。";
+        note = "<strong>悲観ロック（SELECT ... FOR UPDATE）：</strong>対象行を物理的にロックし直列化するため100%整合性を保てる。ただし人気商品へアクセスが集中するとロック待ち行列が長くなり、接続プール枯渇のリスクがある。";
       } else if (mode === "optimistic") {
         // Version CAS check with retries
         const schedule = [
@@ -622,7 +622,7 @@ window.ATLAS_SIMULATORS = (function () {
         finalStock = 0;
         integrityOk = true;
         elapsedMs = 112;
-        note = "<strong>楽観ロック（UPDATE ... WHERE id=? AND version=?）：</strong>読み取り時にロックを持たず更新時にバージョン一致を検証します。衝突が稀な通常業務画面で最高のスループットを発揮します。";
+        note = "<strong>楽観ロック（UPDATE ... WHERE id=? AND version=?）：</strong>読み取り時にロックを持たず更新時にバージョン一致を検証する。衝突が稀な通常業務画面で最高のスループットを発揮する。";
       } else {
         // Async Queue (Kafka / SQS FIFO)
         for (let i = 0; i < TOTAL_REQ; i++) {
@@ -641,7 +641,7 @@ window.ATLAS_SIMULATORS = (function () {
         finalStock = 0;
         integrityOk = true;
         elapsedMs = 78;
-        note = "<strong>非同期メッセージキュー（FIFO Queue / Worker直列処理）：</strong>APIは即座に受付応答（202 Accepted）を返し、裏側の専用ワーカーが単一ストリームで在庫を減算。人気チケット争奪戦のような超バーストに最適です。";
+        note = "<strong>非同期メッセージキュー（FIFO Queue / Worker直列処理）：</strong>APIは即座に受付応答（202 Accepted）を返し、裏側の専用ワーカーが単一ストリームで在庫を減算。人気チケット争奪戦のような超バーストに最適。";
       }
 
       lanesWrap.innerHTML = lanes
@@ -734,12 +734,12 @@ window.ATLAS_SIMULATORS = (function () {
       if (cacheInsight) {
         if (loadPct >= 95) {
           cacheInsight.innerHTML =
-            "<strong>DBプライマリ飽和警告：</strong>書き込み・キャッシュミスがPrimary DBの許容限界を超過しています。Redisキャッシュヒット率引き上げ・Read Replica追加・非同期書き込みバッファ（Kafka/SQS）導入が必要です。";
+            "<strong>DBプライマリ飽和警告：</strong>書き込み・キャッシュミスがPrimary DBの許容限界を超過しています。Redisキャッシュヒット率引き上げ・Read Replica追加・非同期書き込みバッファ（Kafka/SQS）導入が必要。";
         } else if (hitRate < 0.5 && writeRatio < 0.3) {
           cacheInsight.innerHTML =
-            "<strong>最適化の余地あり：</strong>参照比率が高い業務ワークロードです。マスターデータや一覧結果をRedisへCache-AsideするだけでDB負荷とp95レイテンシを劇的に削減できます。";
+            "<strong>最適化の余地あり：</strong>参照比率が高い業務ワークロードです。マスターデータや一覧結果をRedisへCache-AsideするだけでDB負荷とp95レイテンシを大幅に削減できる。";
         } else {
-          cacheInsight.innerHTML = `<strong>健全なスケーリング構成：</strong>総トラフィック ${totalQps.toLocaleString()} req/s のうち ${redisServed.toLocaleString()} req/s をRedisがサブミリ秒で吸収し、Primary DB負荷を ${loadPct}% に抑えています。`;
+          cacheInsight.innerHTML = `<strong>健全なスケーリング構成：</strong>総トラフィック ${totalQps.toLocaleString()} req/s のうち ${redisServed.toLocaleString()} req/s をRedisがサブミリ秒で吸収し、Primary DB負荷を ${loadPct}% に抑えている。`;
         }
       }
 
@@ -1075,7 +1075,7 @@ window.ATLAS_SIMULATORS = (function () {
         if (r3Label) r3Label.textContent = "物理刻み幅";
         if (insightEl) {
           insightEl.innerHTML =
-            "<strong>固定タイムステップ（FixedUpdate）の重要性：</strong>FPSを15fps程度に下げるか「GCスパイク注入」をONにすると、下段の可変タイムステップ弾が薄い壁をすり抜ける（トンネリング）のに対し、上段の固定タイムステップは常に正確に反射します。";
+            "<strong>固定タイムステップ（FixedUpdate）の重要性：</strong>FPSを15fps程度に下げるか「GCスパイク注入」をONにすると、下段の可変タイムステップ弾が薄い壁をすり抜ける（トンネリング）のに対し、上段の固定タイムステップは常に正確に反射する。";
         }
       } else if (mode === "astar") {
         if (astar.walls.size === 0) loadMazePreset();
@@ -1085,7 +1085,7 @@ window.ATLAS_SIMULATORS = (function () {
         if (r3Label) r3Label.textContent = "探索アルゴリズム";
         if (insightEl) {
           insightEl.innerHTML =
-            "<strong>A*経路探索（クリック＆ドラッグで壁を描画可能）：</strong>ダイクストラ法は全方位へ均等に探索するため無駄が多いのに対し、A*はゴールまでの推定距離ヒューリスティック h(n) を使って探索ノード数を大幅に削減します。";
+            "<strong>A*経路探索（クリック＆ドラッグで壁を描画可能）：</strong>ダイクストラ法は全方位へ均等に探索するため無駄が多いのに対し、A*はゴールまでの推定距離ヒューリスティック h(n) を使って探索ノード数を大幅に削減する。";
         }
       } else {
         if (r1Label) r1Label.textContent = "往復遅延 (RTT)";
@@ -1093,7 +1093,7 @@ window.ATLAS_SIMULATORS = (function () {
         if (r3Label) r3Label.textContent = "予測ズレ誤差";
         if (insightEl) {
           insightEl.innerHTML =
-            "<strong>クライアント予測 ＆ サーバー権威型リコンシリエーション：</strong>RTT遅延を200ms以上に上げると、左側の「未予測クライアント」は操作に対して大きく遅れてカクつきますが、右側の「クライアント予測＋補間」は即応性とサーバー整合性を両立します。";
+            "<strong>クライアント予測 ＆ サーバー権威型リコンシリエーション：</strong>RTT遅延を200ms以上に上げると、左側の「未予測クライアント」は操作に対して大きく遅れてカクつきますが、右側の「クライアント予測＋補間」は即応性とサーバー整合性を両立する。";
         }
       }
     }

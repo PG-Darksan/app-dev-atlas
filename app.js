@@ -349,7 +349,7 @@
         </div>
         <div id="quiz-feedback-slot"></div>
         <div class="quiz-footer">
-          <span id="quiz-hint-text" style="font-size:0.8rem; color:var(--ink-muted);">選択肢をクリックすると即座に技術解説が表示されます</span>
+          <span id="quiz-hint-text" style="font-size:0.8rem; color:var(--ink-muted);">選択肢をクリックすると技術解説が表示される</span>
           <button type="button" class="btn btn-primary btn-sm" id="quiz-next-btn" disabled>
             ${idx + 1 < total ? "次の問題へ →" : "結果を見る →"}
           </button>
@@ -376,7 +376,7 @@
           });
 
           if (scoreEl) scoreEl.textContent = `正解 ${score} 問`;
-          if (hintText) hintText.textContent = "解説を確認したら次へ進んでください";
+          if (hintText) hintText.textContent = "解説を確認したら次へ";
           if (fbSlot) {
             fbSlot.innerHTML = `
               <div class="quiz-feedback">
