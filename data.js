@@ -448,7 +448,7 @@ export function TaskListScreen() {
           lang: "C#",
           render: "2D◎ / 3D◎ / Mobile最強",
           perf: 4,
-          share: "売上連動（Personal無料枠あり）",
+          share: "席ごとのサブスク（年間売上20万ドル以下はPersonal無料）",
           useCase: "スマホゲーム全般（ソシャゲ・カジュアル）、インディー2D/3D、XR/メタバース"
         },
         {

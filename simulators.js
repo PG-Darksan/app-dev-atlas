@@ -107,7 +107,7 @@ window.ATLAS_SIMULATORS = (function () {
       } else if (domain === "business") {
         rec.colorKey = "business";
         if (platform === "desktop_win") {
-          rec.client = perf === "extreme" ? "WinUI 3 / WPF (.NET 8/9)" : "Tauri (Rust + React/TypeScript)";
+          rec.client = perf === "extreme" ? "WinUI 3 / WPF (.NET 10)" : "Tauri (Rust + React/TypeScript)";
           rec.lang = perf === "extreme" ? "C# 12/13" : "TypeScript + Rust";
           rec.arch = "MVVM + ローカルSQLiteキャッシュ + 帳票PDF";
           rec.scores = perf === "extreme" ? [76, 95, 92, 82, 78] : [85, 92, 88, 78, 88];
