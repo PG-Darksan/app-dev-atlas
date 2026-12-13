@@ -2,7 +2,7 @@
 
 スマホアプリ・業務用アプリ・ゲームアプリおよび共通基盤（クラウド・SRE・テスト・セキュリティ・AI統合）の開発技術を網羅的に解説し、ブラウザ上で動くシミュレーター・比較表・設計図・検定クイズ・用語辞書で直感的に学べるWebサイトです。
 
-- **公開URL (GitHub Pages)**: https://pg-darksan.github.io/app-dev-atlas/
+- **公開URL (GitHub Pages)**: https://app-dev-atlas.hisator-notebook.com/
 
 ## 主な収録コンテンツ
 
